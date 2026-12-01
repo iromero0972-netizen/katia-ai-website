@@ -18,8 +18,8 @@
   {
     "id":"agentes","paths":["agentes-ia.html","ai-customer-support.html"],"form":"agentes_ia",
     "name":["Agentes IA para atención al cliente","AI agents for customer support"],
-    "title":["Agentes IA para WhatsApp y teléfono en Houston | KATIA.AI","AI Customer Support: WhatsApp & Phone | KATIA.AI"],
-    "intro":["Atención en español e inglés para recibir consultas, organizar solicitudes y dar seguimiento. Agentes diseñados alrededor de tus canales, información y reglas de negocio.","English and Spanish support to receive inquiries, organize requests and follow up. Agents designed around your channels, information and business rules."],
+    "title":["Agentes IA bilingües para WhatsApp y teléfono | Houston | KATIA.AI","Bilingual AI Voice Agents & WhatsApp in Houston | KATIA.AI"],
+    "intro":["Agentes de IA para PYMEs de Houston y Katy que atienden por teléfono y WhatsApp en español e inglés. Organiza consultas, califica oportunidades y facilita el seguimiento humano.","Bilingual AI agents for Houston and Katy small businesses. Handle phone and WhatsApp inquiries, qualify opportunities and support human follow-up."],
     "problem":["Una consulta sin seguimiento puede convertirse en una oportunidad perdida. Definimos qué puede responder el agente, qué debe registrar y cuándo tiene que intervenir una persona, para que la conversación continúe con contexto.","An inquiry without follow-up can become a missed opportunity. We define what the agent can answer, what it should record and when a person should step in, so the conversation can continue with context."],
     "image":"photos/support","alt":["Profesional con auriculares atendiendo una consulta frente a su computadora.","A professional wearing a headset handles an inquiry at a computer."],
     "outcomes":[["Consultas organizadas","Preguntas y datos generales reunidos en un flujo."],["Respuestas con contexto","Información aprobada sobre tu negocio y servicios."],["Continuidad humana","Criterios para transferir o escalar una solicitud."]],
@@ -34,8 +34,8 @@
   {
     "id":"apps","paths":["apps.html","business-apps.html"],"form":"app_personalizada",
     "name":["Apps empresariales a la medida","Custom business apps"],
-    "title":["Apps empresariales a medida en Houston | KATIA.AI","Custom Business App Development in Houston | KATIA.AI"],
-    "intro":["Una experiencia propia para tus clientes y tu equipo. Diseñamos aplicaciones web y móviles alrededor de las reservas, ventas y procesos de tu negocio.","A dedicated experience for your customers and team. We design web and mobile applications around your business’s bookings, sales and operations."],
+    "title":["Desarrollo de Apps empresariales en Houston y Katy | KATIA.AI","Custom Business Apps in Houston & Katy | KATIA.AI"],
+    "intro":["Desarrollamos aplicaciones web y móviles a medida para PYMEs de Houston y Katy: pedidos, reservas, ventas y operaciones, con atención en español e inglés.","Custom web and mobile app development for Houston and Katy small businesses: orders, bookings, sales and operations, with English and Spanish support."],
     "problem":["Una app debe facilitar el trabajo que ya necesita tu empresa. Definimos primero la secuencia de uso: qué hace el cliente, qué ve el equipo y cómo se comparte la información. Después seleccionamos funciones e integraciones según su utilidad.","An app should make your business’s work easier. We first define the user journey: what customers do, what the team sees and how information is shared. We then select features and integrations based on their usefulness."],
     "image":"editorial/devices","alt":["Visualización de una computadora y un teléfono como herramientas de trabajo.","Visualization of a computer and phone as business tools."],
     "outcomes":[["Portal para clientes","Servicios, solicitudes, pedidos o reservas."],["Espacio para el equipo","Roles, seguimiento y gestión de la operación."],["Sistemas conectados","Datos, pagos e integraciones según alcance."]],
@@ -50,8 +50,8 @@
   {
     "id":"integraciones","paths":["integraciones.html","business-integrations.html"],"form":"integraciones_erp_api",
     "name":["Integraciones ERP y sistemas de negocio","ERP and business system integrations"],
-    "title":["Integraciones NetSuite, QuickBooks y APIs | KATIA.AI","NetSuite, QuickBooks & API Integrations | KATIA.AI"],
-    "intro":["Conectamos procesos entre tus sistemas con reglas claras sobre los datos, permisos y responsables. Integraciones a la medida para empresas en Houston y Katy.","We connect workflows across your systems with clear rules for data, permissions and ownership. Custom integrations for businesses in Houston and Katy."],
+    "title":["Integraciones ERP y NetSuite en Houston y Katy | KATIA.AI","ERP & NetSuite Integrations in Houston and Katy | KATIA.AI"],
+    "intro":["Integraciones ERP y API para PYMEs de Houston y Katy. Evaluamos NetSuite, QuickBooks y tus sistemas para conectar pedidos, inventario y facturación con controles claros.","ERP and API integrations for Houston and Katy small businesses. We assess NetSuite, QuickBooks and your systems to connect orders, inventory and invoicing with clear controls."],
     "problem":["Copiar pedidos, facturas o inventario entre sistemas aumenta el trabajo de revisión. Definimos cuál es la fuente de cada dato, qué eventos disparan una actualización y cómo se detectan excepciones antes de conectar la operación.","Copying orders, invoices or inventory between systems creates extra review work. We define each data source, the events that trigger updates and how exceptions are identified before connecting operations."],
     "image":"editorial/automation","alt":["Visualización tecnológica de sistemas y procesos conectados.","Technology visualization of connected systems and processes."],
     "outcomes":[["Reglas de datos","Origen, destino y responsables acordados."],["Flujos conectados","Actualizaciones según eventos y permisos."],["Excepciones visibles","Seguimiento de errores y revisión del equipo."]],

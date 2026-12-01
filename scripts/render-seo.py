@@ -126,7 +126,7 @@ for lang in (0,1):
     home=('en.html' if lang else 'index.html');hub=choose(lang,'servicios.html','services.html');phub=choose(lang,'proyectos.html','projects.html')
     for s in SERVICES:
         path=s['paths'][lang];name=s['name'][lang];crumbs=[(choose(lang,'Inicio','Home'),home),(choose(lang,'Servicios','Services'),hub),(name,path)]
-        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston & Katy · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Conversemos sobre tu proyecto","Let’s discuss your project")}{ARROW}</a></div><figure class="detail-photo">{picture(s["image"],s["alt"][lang],True)}</figure></div></section>'
+        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston & Katy · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Solicita tu diagnóstico de 30 minutos","Request your 30-minute consultation")}{ARROW}</a></div><figure class="detail-photo">{picture(s["image"],s["alt"][lang],True)}</figure></div></section>'
         outcomes=s['outcomesEn' if lang else 'outcomes'];steps=s['stepsEn' if lang else 'steps']
         tiles=''.join(f'<article class="detail-card"><span class="detail-number">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(copy)}</p></article>' for i,(title,copy) in enumerate(outcomes,1))
         main+=f'<section class="detail-section soft"><div class="wrap"><h2>{choose(lang,"Una solución con propósito.","A solution with a purpose.")}</h2><p class="detail-lead">{esc(s["problem"][lang])}</p><div class="detail-grid">{tiles}</div></div></section>'
@@ -174,7 +174,7 @@ for lang in (0,1):
 for meta in CORE:
     lang=int(meta['lang']=='en');path=meta['path'];html=(DIST/path).read_text();crumbs=None
     if path in ['index.html','en.html']:
-        intro=choose(lang,'Apps, agentes e integraciones con IA para tu gestión administrativa, contable, financiera y fiscal. Con controles claros y acompañamiento humano.','AI apps, agents and integrations for administration, accounting, finance and tax workflows. With clear controls and human guidance.')
+        intro=choose(lang,'Automatización empresarial con IA y criterio financiero. Desarrollamos apps, agentes e integraciones para PYMEs de Houston y Katy, en español e inglés.','Business automation with AI and financial expertise. We build custom apps, AI agents and integrations for Houston and Katy small businesses, in English and Spanish.')
         html=re.sub(r'<p class="hero-description">.*?</p>',lambda _:'<p class="hero-description">'+intro+'</p>',html,count=1,flags=re.S)
     if path in ['nosotros.html','about.html']:
         html=html.replace('<div class="founder-signature">','<div class="founder-signature" id="ignacio-romero">')
