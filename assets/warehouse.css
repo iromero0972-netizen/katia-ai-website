@@ -149,3 +149,48 @@ body:has(.warehouse.in-aisle) .contact-launcher{visibility:hidden}
  .cinematic .lift-label{font-size:.58rem;gap:6px}
  .cinematic .lift-label span+span{padding-left:6px}
 }
+
+/* Both films use the same scroll and transport controls. The arm retains its own camera rig. */
+#brazo-3d.robot-cell{scroll-margin-top:calc(var(--head) - 100px);background:#0c1116}
+.robot-cell.cinematic #arm-studio,
+.robot-cell:not(.cinematic) :is(.aisle-view,.aisle-bottom,.lift-quality){display:none}
+.robot-cell .aisle-top{position:relative;z-index:1}
+.robot-cell:not(.cinematic) .aisle{justify-content:start}
+.robot-cell #arm-studio{min-height:0;flex:1;display:flex;align-items:center}
+.robot-cell .arm-layout{min-height:0;height:100%;max-height:920px}
+.robot-cell .arm-stage{height:100%;min-height:0}
+.robot-cell .arm-copy{padding-block:15px}
+.robot-cell .arm-poster{opacity:.32}
+.robot-cell .model-ready .arm-poster{opacity:0}
+.robot-cell .aisle-view :is(img,video){object-position:calc(28% + min(50%,var(--travel,0) * 80%)) center}
+@media(min-width:781px) and (min-height:540px){
+ .robot-cell .aisle-view{max-height:79vw;width:min(100%,calc((100svh - var(--head)) * 1.78));mask-image:linear-gradient(90deg,transparent,#000 13%,#000 89%,transparent)}
+ .robot-cell.cinematic .aisle:before{background:linear-gradient(180deg,#080f18a1,transparent 19%,transparent 72%,#040a1090 91%,#060b11e6),linear-gradient(65deg,#080d13a6,transparent 34%)}
+}
+@media(min-width:821px) and (max-height:685px){
+ .robot-cell .arm-copy h2{font-size:2.5rem;margin:12px 0}
+ .robot-cell .arm-copy p:not(.eyebrow){font-size:.96rem}
+ .robot-cell :is(.arm-views,.arm-links){margin-top:12px}
+ .robot-cell .arm-copy{padding-block:0}
+}
+@media(max-width:820px){
+ .robot-cell .arm-stage{flex:1;min-height:135px}
+ .robot-cell .arm-copy{padding-block:6px 12px}
+ .robot-cell .arm-copy .eyebrow{display:none}
+ .robot-cell .arm-copy h2{margin:0 0 8px}
+ .robot-cell :is(.arm-views,.arm-links){margin-top:10px}
+ .robot-cell .arm-layout{max-height:760px}
+}
+@media(max-width:780px){
+ .robot-cell.cinematic .aisle-view{height:min(74vw,55%);bottom:8%;mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+}
+@media(max-height:539px){
+ .robot-cell.cinematic .aisle-view{height:100%;bottom:0;mask-image:none}
+}
+@media(min-width:1600px){
+ .robot-cell.cinematic :is(.aisle-top,.aisle-bottom){width:92%;max-width:none}
+}
+@media(min-width:2400px) and (min-height:1200px){
+ .robot-cell.cinematic .lift-options,.robot-cell.cinematic .aisle-top h2,
+ .robot-cell.cinematic .lift-telemetry,.robot-cell.cinematic .lift-label,.robot-cell.cinematic .lift-hint{zoom:1.55}
+}

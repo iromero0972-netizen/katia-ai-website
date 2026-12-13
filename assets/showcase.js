@@ -15,8 +15,9 @@
  function track(){
   frame=0;
   if(!arm||!inView||document.hidden||paused)return;
-  const r=stage.getBoundingClientRect();
-  const p=(innerHeight-r.top)/(innerHeight+r.height);
+  const section=$('#brazo-3d'),pin=studio.parentElement;
+  const r=section.getBoundingClientRect();
+  const p=((parseFloat(getComputedStyle(pin).top)||0)-r.top)/Math.max(1,r.height-pin.offsetHeight);
   arm.travel(Math.max(0,Math.min(1,p)));
  }
  function requestTrack(){
@@ -41,11 +42,11 @@
    note.textContent=tr('Vista 3D no disponible en este dispositivo.','3D unavailable on this device.');
    stage.querySelector('canvas').hidden=true;
    studio.querySelector('small').hidden=true;
-   $('.arm-copy>p:not(.eyebrow)').textContent=tr('Puedes ver el brazo en funcionamiento en el video anterior.','Watch the arm at work in the video above.');
+   $('.arm-copy>p:not(.eyebrow)').textContent=tr('Selecciona Video para ver el brazo en funcionamiento.','Select Video to watch the arm in action.');
    console.warn('3D',err);
   }
  }
- // Compile the model just ahead of the scroll, render only while visible.
+ // The model panel is hidden until selected. Keep WebGL idle in video mode.
  const warmup=new IntersectionObserver(([entry])=>{
   if(entry.isIntersecting){warmup.disconnect();prepare()}
  },{rootMargin:'850px 0px'});

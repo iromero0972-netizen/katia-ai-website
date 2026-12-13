@@ -143,7 +143,7 @@
       document.body.classList.toggle('in-demo',visible.size>0);
       playback();request();
     },{threshold:Array.from({length:21},(_,i)=>i/20)});
-    [hero,pin,$('.ops'),$('#arm-studio'),$('.suite')].forEach(e=>observer.observe(e));
+    [hero,pin,$('.ops'),$('#brazo-3d .aisle'),$('.suite')].forEach(e=>observer.observe(e));
   }else{
     const check=()=>{
       for(const el of [hero,pin]){
