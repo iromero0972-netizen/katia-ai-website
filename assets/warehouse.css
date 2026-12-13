@@ -80,3 +80,72 @@ body:has(.warehouse.in-aisle) .contact-launcher{visibility:hidden}
  .aisle.technical .lift-info{bottom:116px}
  .aisle.technical .lift-feature{bottom:-52px}
 }
+
+/* The film and exploded view share one pinned area and scroll position. */
+.aisle-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .36s}
+.warehouse.cinematic.loaded video{opacity:1}
+.warehouse.cinematic canvas,.warehouse:not(.cinematic) video{visibility:hidden}
+.warehouse:not(.cinematic) .lift-percent,.cinematic .lift-telemetry div:not(.lift-percent){display:none}
+.lift-modes{display:flex;background:#090f16c9;backdrop-filter:blur(10px);padding:3px;border:1px solid #ffffff55;border-radius:40px;gap:2px}
+.lift-modes button{background:none;border:0;height:37px;padding:0 16px;backdrop-filter:none;font-size:.82rem}
+.lift-modes button[aria-pressed=true]{background:var(--gold);color:#101418}
+.lift-modes button:disabled{opacity:.5;cursor:default}
+.lift-modes button[aria-pressed=false]:not(:disabled):hover{background:#ffffff24}
+.warehouse:not(.failed) .lift-options{visibility:visible}
+.warehouse:not(.loaded) .lift-quality{visibility:hidden}
+.cinematic .lift-label span:first-child{color:#96fff5}
+@media(max-width:780px){
+ .lift-options{gap:7px}
+ .lift-modes button{padding:0 10px;font-size:.74rem}
+ .lift-options .lift-quality{min-width:40px;font-size:.79rem}
+ .aisle-top h2{max-width:225px;line-height:1.4}
+ .aisle-top h2:before{flex:none}
+}
+@media(max-width:505px){
+ .aisle-top{flex-wrap:wrap;gap:10px;padding-top:18px}
+ .aisle-top h2{max-width:none}
+ .lift-options{width:100%;justify-content:space-between}
+ .aisle:not(.technical) .lift-phase{font-size:clamp(1.72rem,7.1vw,2rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ .aisle-view video{transition:none}
+ .cinematic .lift-hint,.cinematic .lift-quality,.cinematic .lift-percent,.cinematic .lift-label{display:none}
+}
+.cinematic .aisle-view{margin:auto;max-height:82vw}
+.cinematic .aisle-view :is(video,img){object-position:calc(50% + 16% * var(--travel,0)) 68%}
+.cinematic .lift-phase{font-size:clamp(2rem,3.15vw,4.25rem)}
+.cinematic .aisle-top,.cinematic .aisle-bottom{text-shadow:0 2px 12px #000c}
+.cinematic .lift-telemetry a{text-shadow:none}
+@media(min-width:781px){
+ .cinematic .aisle-bottom{padding-bottom:clamp(38px,6.3svh,86px)}
+ .cinematic .lift-phase{margin-block:6px}
+ .cinematic .lift-track{bottom:clamp(15px,2.75svh,40px)}
+ .cinematic .aisle:before{background:linear-gradient(#03090fd4,transparent 24%,transparent 58%,#070d13cc 91%,#060b10f5),radial-gradient(ellipse 59% 45% at 5% 95%,#02060ca3,transparent)}
+}
+@media(min-aspect-ratio:19/10) and (min-width:781px){
+ .cinematic .aisle-view{width:calc((100svh - var(--head)) * 2);max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+}
+@media(max-aspect-ratio:5/6), (max-width:780px){
+ .cinematic .aisle-view{height:min(82vw,60%);bottom:9%;mask-image:linear-gradient(transparent,#000 10% 88%,transparent)}
+ .cinematic .aisle:before{background:linear-gradient(#060b10a8,transparent 18%,transparent 64%,#060b10c9)}
+ .cinematic .lift-phase{font-size:clamp(1.76rem,7vw,2.6rem)}
+ .cinematic .aisle-bottom{gap:18px;padding-bottom:clamp(38px,6.6svh,62px)}
+ .cinematic .lift-track{bottom:clamp(14px,2.9svh,36px)}
+}
+@media(max-width:780px) and (max-height:710px){
+ .cinematic .aisle-view{height:min(82vw,55%)}
+ .cinematic .lift-hint{display:none}
+}
+@media(max-height:539px) and (prefers-reduced-motion:no-preference){
+ .warehouse.cinematic:not(.failed){height:calc(420svh - var(--head))}
+ .cinematic:not(.failed) .aisle{position:sticky;top:var(--head);height:calc(100svh - var(--head))}
+ .cinematic .aisle-top{padding-top:8px}
+ .cinematic .aisle-view{height:100%;width:100%;bottom:0;mask-image:none}
+ .cinematic .aisle-view :is(video,img){object-fit:contain}
+ .cinematic .aisle:before{background:linear-gradient(#060b10a8,transparent 22%,transparent 58%,#060b10de)}
+ .cinematic .aisle-bottom{flex-direction:row;align-items:end;padding-bottom:14px}
+ .cinematic .lift-phase{font-size:clamp(1.25rem,3.2vw,1.7rem);margin:4px 0}
+ .cinematic .lift-hint,.cinematic .lift-percent{display:none}
+ .cinematic .lift-label{font-size:.58rem;gap:6px}
+ .cinematic .lift-label span+span{padding-left:6px}
+}

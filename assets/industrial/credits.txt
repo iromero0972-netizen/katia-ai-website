@@ -53,3 +53,8 @@ https://tevy.dev/models/wrapped-pallet-load
 https://tevy.dev/models/wooden-pallet
 https://tevy.dev/models/cardboard-boxes
 Poly Haven · CC0 · https://polyhaven.com/a/concrete_floor_02 · https://polyhaven.com/a/empty_warehouse_01
+
+Video de montacargas autónomo / Autonomous forklift film (aisle)
+KATIA.AI · Google Flow · 7 s, 24 fps · 1280 × 720 source.
+Temporal super-resolution with Apple VideoToolbox. Web encodes at 3840 × 2160 and 1920 × 1080.
+AI-generated visualization of an industrial workflow. The optional interactive model uses the CC0 assets above.
