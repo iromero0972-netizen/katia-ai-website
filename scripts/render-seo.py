@@ -88,6 +88,8 @@ def metadata(html,meta,lang,crumbs=None,entity=None):
     tags=f'<link rel="canonical" href="{page_url}">'
     for language,path in [('es',meta['pair'][0]),('en',meta['pair'][1]),('x-default',meta['pair'][0])]: tags+=f'<link rel="alternate" hreflang="{language}" href="{url(path)}">'
     tags+='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    if meta['path'] in ('proyectos/quamtex.html','projects/quamtex.html'):
+        tags+='<link rel="stylesheet" href="/assets/panels.css"><script src="/assets/panel-data.js?v=q1" defer></script><link rel="stylesheet" href="/assets/quamtex.css"><script src="/assets/quamtex-charts.js" defer></script><script src="/assets/quamtex.js" defer></script>'
     if '/assets/detail.css' not in html: tags+='<link rel="stylesheet" href="/assets/detail.css">'
     if '/assets/metrics.js' not in html: html=html.replace('<script src="/assets/evolution.js"','<script src="/assets/metrics.js" defer></script><script src="/assets/evolution.js"',1)
     html=html.replace('</head>',tags+'</head>',1)
@@ -176,6 +178,9 @@ for lang in (0,1):
             if p.get('imageKind')=='illustrative':caption=choose(lang,'Imagen alusiva al proceso; no es una captura del sistema ni representa las instalaciones o el equipo del cliente.','Context image of the process; not a system screenshot or the client’s premises or staff.')
             if p.get('imageCaption'): caption=p['imageCaption'][lang]
             main+=f'<section><div class="wrap"><figure class="project-full-cover"><a href="/assets/{p["image"]}.webp" target="_blank" rel="noopener" aria-label="{choose(lang,"Abrir portada de ","Open cover for ")+esc(name,quote=True)}">{picture(p["image"],caption+" "+name,True,True)}</a><figcaption>{caption} {choose(lang,"Selecciona la imagen para verla a tamaño completo.","Select the image to view it at full size.")}</figcaption></figure></div></section>'
+        if p['id']=='quamtex':
+            dashboard_title=choose(lang,'Quamtex · Administración y contabilidad','Quamtex · Operations and accounting')
+            main+=f'<section class="suite q-demo" id="saas" aria-labelledby="suite-title"><div class="q-pin"><div class="suite-screen"><h2 id="suite-title">{dashboard_title}</h2></div></div></section>'
         main+=f'<section class="detail-section"><div class="wrap detail-two"><div><h2>{choose(lang,"La necesidad.","The need.")}</h2><p class="detail-lead">{esc(story["context"][lang])}</p></div><div><h2>{choose(lang,"El enfoque de KATIA.","KATIA’s approach.")}</h2><p class="detail-lead">{esc(story["approach"][lang])}</p></div></div></section>'
         if p.get('results'):
             result_tiles=''.join(f'<article class="detail-card"><span class="detail-number">{i:02d}</span><h3>{esc(item[0])}</h3><p>{esc(item[1])}</p></article>' for i,item in enumerate(p['results'][lang],1))

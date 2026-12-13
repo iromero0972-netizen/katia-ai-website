@@ -31,7 +31,7 @@
  }
  window.panelData=function(kind,onData){
   const ops=kind==='bodega';
-  const section=document.querySelector(ops?'.ops':'.suite');
+  const section=document.querySelector(ops?'.ops':'.q-demo');
   const panel=section.querySelector(ops?'.wrap':'.suite-screen');
   const strip=panel.querySelector(ops?'.ops-strip':'header');
   const status=strip.lastElementChild.firstChild,initial=status.nodeValue;
@@ -57,17 +57,20 @@
   size();window.addEventListener('resize',size);
   full.onclick=()=>{
    if(screen.open){screen.close();return}
-   place.style.height=panel.getBoundingClientRect().height/(ops?1:Math.max(1,innerWidth/1520))+'px';
+   place.style.height=panel.getBoundingClientRect().height+'px';
+   place.style.width=panel.getBoundingClientRect().width+'px';
    panel.replaceWith(place);
    screen.append(panel);
    full.textContent=close+' ×';
    screen.showModal();
    full.focus({preventScroll:true});
+   section.dispatchEvent(new Event('panelresize'));
   };
   screen.onclose=()=>{
    place.replaceWith(panel);
    full.textContent=expand+' ⛶';
    full.focus({preventScroll:true});
+   section.dispatchEvent(new Event('panelresize'));
   };
   const note=ops?
    t('Tres turnos (6, 14 y 22 h). Indica los pedidos recibidos, los preparados cada hora y la ocupación de las zonas A a D en porcentaje.','Three shifts (6, 14 and 22). Enter orders received, orders prepared each hour and occupancy percentages for zones A to D.'):
