@@ -64,7 +64,7 @@
  toggle.addEventListener('click',()=>setPause(!paused));
 
  // Six illustrative monthly totals per workflow. No financial or client data leaves the page.
- const panels=[
+ const demoPanels=[
   [tr('Pedidos del mes','Orders this month'),[124,166,151,201,193,248],tr('Por facturar','To invoice'),'16',
    tr('16 pedidos esperan factura. Revisa primero los 4 que ya se entregaron.','16 orders await invoicing. Review the 4 already delivered first.')],
   [tr('Cobrado en junio','June collections'),[23200,21100,32800,27600,39300,48600],tr('Saldo vencido','Past due'),'$6,420',
@@ -75,7 +75,7 @@
  const tabs=Array.from(document.querySelectorAll('.suite-tabs button'));
  const stats=document.querySelectorAll('.suite-stat div');
  const graph=$('.trend svg'),[area,line]=graph.querySelectorAll('path');
- let current=0;
+ let current=0,panels=demoPanels;
  function select(i){
   current=i;
   const [label,values,other,amount,message]=panels[i];
@@ -85,7 +85,7 @@
   stats[1].firstElementChild.textContent=other;stats[1].lastElementChild.textContent=amount;
   $('.suite-insight p').textContent=message;
   const lo=Math.min(...values),hi=Math.max(...values);
-  const points=values.map((v,j)=>[5+j*98,106-96*(v-lo)/(hi-lo)]);
+  const points=values.map((v,j)=>[5+j*98,hi===lo?58:106-96*(v-lo)/(hi-lo)]);
   let path='M'+points[0];
   for(let j=1;j<6;j++){
    const [x,y]=points[j],last=points[j-1];
@@ -103,6 +103,21 @@
  const replay=window.dashboardMotion({
   root:$('.suite-screen'),chart:$('.trend'),header:$('.suite-screen header'),
   advance:()=>select((current+1)%tabs.length)
+ });
+ const months=Array.from($('.suite-months').children),labels=months.map(m=>m.textContent);
+ const insight=$('.suite-insight b'),demoTitle=insight.textContent;
+ window.panelData('gestion',rows=>{
+  insight.textContent=rows?tr('Variación mensual','Monthly change'):demoTitle;
+  months.forEach((m,i)=>{m.textContent=rows?rows[i][0].slice(5)+'/'+rows[i][0].slice(2,4):labels[i]});
+  panels=rows?demoPanels.map(([key,,other],i)=>{
+   const values=rows.map(r=>r[2*i+1]),diff=Math.round((values[5]-values[4])*100)/100;
+   const format=n=>(i===1?'$':'')+n.toLocaleString('en-US');
+   const label=i===1?tr('Cobrado (USD)','Collected (USD)'):key;
+   const change=diff===0?tr('Sin cambios','No change'):(diff>0?'+':'−')+format(Math.abs(diff));
+   return [label,values,other,format(rows[5][2*i+2]),change+tr(' respecto al mes anterior.',' compared to the previous month.')];
+  }):demoPanels;
+  $('.suite-screen').classList.toggle('local-data',!!rows);
+  select(0);
  });
  select(0);
 })();

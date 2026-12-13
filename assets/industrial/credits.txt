@@ -44,3 +44,12 @@ ROS-Industrial / TU Delft Robotics Institute · BSD · /assets/arm/LICENSE.txt
 https://github.com/ros-industrial/fanuc/tree/d8f42bd73584b255df87098395512538882caea1/fanuc_lrmate200id_support
 Lighting · Studio Small 08 · Poly Haven · CC0 · https://polyhaven.com/a/studio_small_08
 Three.js · MIT · /assets/three-license.txt
+
+Montacargas y bodega 3D / Warehouse simulation
+Adapted CC0 assets by tevy. Reworked chassis, autonomous enclosure, instrumentation and custom scene by KATIA.
+https://tevy.dev/models/forklift
+https://tevy.dev/models/steel-pallet-rack
+https://tevy.dev/models/wrapped-pallet-load
+https://tevy.dev/models/wooden-pallet
+https://tevy.dev/models/cardboard-boxes
+Poly Haven · CC0 · https://polyhaven.com/a/concrete_floor_02 · https://polyhaven.com/a/empty_warehouse_01

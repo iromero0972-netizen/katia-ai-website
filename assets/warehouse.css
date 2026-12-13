@@ -1,0 +1,82 @@
+.warehouse{position:relative;isolation:isolate;background:#101418;color:white;--head:84px;scroll-margin-top:calc(var(--head) - 100px)}
+.aisle{position:relative;top:0;height:max(530px,calc(100svh - var(--head)));isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.aisle-view,.aisle-view img,.aisle-view canvas,.aisle:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.aisle-view{z-index:-2}
+.aisle-view canvas{opacity:0;transition:opacity .65s}
+.warehouse.loaded canvas{opacity:1}
+.aisle:before{content:'';z-index:-1;background:linear-gradient(180deg,#060b10ac,transparent 23%,transparent 54%,#060b10e6 94%,#060b10)}
+.aisle-top,.aisle-bottom,.lift-options,.lift-label,.lift-telemetry{display:flex;align-items:center}
+.aisle-top,.aisle-bottom{justify-content:space-between}
+.aisle-top{padding-top:clamp(20px,4svh,55px)}
+.aisle-top h2,.lift-label,.lift-options span,.lift-telemetry span{color:white;font-size:.77rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
+.aisle-top h2{display:flex;align-items:center;gap:12px}
+.aisle-top h2:before{content:"";height:9px;width:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 17px #ffcc1888}
+.lift-options,.lift-label{gap:16px}
+.lift-options button{color:white;background:#10151cb3;backdrop-filter:blur(8px);border:1px solid #ffffff6e;cursor:pointer;min-width:48px;height:45px;border-radius:26px;font-weight:600;font-size:.88rem}
+.lift-options [aria-pressed=true],.lift-label span:first-child{color:var(--gold)}
+.lift-label span+span{padding-left:14px;border-left:1px solid #ffffff70}
+.aisle-bottom{align-items:end;position:relative;padding-bottom:clamp(52px,8svh,96px);gap:18px}
+.lift-phase{font-size:clamp(2.2rem,3.85vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1.12;margin:10px 0}
+.lift-hint{font-size:.94rem;color:#e2e5e9}
+.lift-telemetry{gap:clamp(20px,3.6vw,66px)}
+.lift-telemetry span{font-size:.69rem;color:#d2d5da}
+.lift-telemetry strong{display:block;min-width:4ch;font-size:clamp(1.54rem,2.2vw,2.94rem);line-height:1.3;font-weight:500;letter-spacing:-.036em;font-variant-numeric:tabular-nums}
+.lift-telemetry a{font-weight:500;padding:13px 19px;white-space:nowrap;border-radius:50px;background:var(--gold);color:var(--night);font-size:.93rem;text-decoration:none}
+.lift-telemetry a:hover{background:white}
+.lift-track{position:absolute;bottom:clamp(23px,4svh,48px);width:100%;height:3px;background:#ffffff36}
+.lift-track span{display:block;background:var(--gold);height:100%;transform-origin:left;transform:scaleX(var(--travel,0))}
+.warehouse:not(.loaded) .lift-options,.warehouse:not(.loaded) .lift-telemetry div,.warehouse:not(.loaded) .lift-label,.warehouse:not(.loaded) .lift-track{visibility:hidden}
+body:has(.warehouse.in-aisle) .contact-launcher{visibility:hidden}
+@media(max-width:960px){.warehouse{--head:76px}.lift-telemetry{gap:16px}.lift-telemetry a{font-size:.83rem;padding-inline:13px}}
+@media(max-width:780px){
+ .warehouse{--head:74px;scroll-margin-top:-21px}
+ .aisle{height:max(585px,calc(100svh - var(--head)))}
+ .aisle-top h2{font-size:.67rem;gap:8px}
+ .lift-options span{display:none}
+ .aisle-view{height:72%;top:0}
+ .aisle:before{background:linear-gradient(180deg,#090e14c9,transparent 18%,transparent 50%,#101418 72%)}
+ .aisle-bottom{flex-direction:column;align-items:stretch;gap:21px}
+ .lift-phase{font-size:clamp(1.96rem,7.2vw,3.3rem)}
+ .lift-label{font-size:.68rem}
+ .lift-hint{font-size:.86rem}
+ .lift-telemetry{justify-content:space-between;gap:7px}
+ .lift-telemetry strong{font-size:1.36rem}
+ .lift-telemetry span{font-size:.61rem}
+ .lift-telemetry a{font-size:.79rem;padding-inline:12px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-height:540px){
+ .warehouse:not(.failed){height:calc(420svh - var(--head))}
+ .warehouse:not(.failed) .aisle{position:sticky;top:var(--head)}
+}
+@media(prefers-reduced-motion:reduce){.aisle-view canvas{transition:none}}
+.warehouse .lift-phase{color:white;text-shadow:0 2px 24px #0008}
+.warehouse .lift-hint{color:#f7f8f9}
+.warehouse :focus-visible{outline-color:white}
+.lift-feature{display:none}
+.aisle.technical:before{background:linear-gradient(90deg,#050d13ef,rgba(5,13,19,.64) 28%,transparent 55%),linear-gradient(#061118a6,transparent 20%,transparent 68%,#070e14bd)}
+.aisle.technical .lift-phase{font-size:clamp(2rem,4.7vw,5.6rem);max-width:10.5ch;text-wrap:balance;letter-spacing:-.058em;margin-block:18px;line-height:1.01}
+.aisle.technical .lift-telemetry div{display:none}
+.aisle.technical .lift-label span:first-child,.lift-feature span{color:#84f4ec}
+.aisle.technical .lift-feature{display:block;position:absolute;bottom:clamp(51px,8svh,89px);left:0;font-size:.82rem;color:white;letter-spacing:.025em}
+.lidar-callout{position:absolute;left:var(--lidar-x);top:var(--lidar-y);transform:translate(-100%,-50%);flex-direction:row-reverse;padding-right:12px;display:flex;align-items:center;gap:10px;opacity:0;color:#befffb;font-weight:600;letter-spacing:.12em;font-size:.72rem;transition:opacity .24s;white-space:nowrap}
+.lidar-callout:before{content:"";display:block;width:clamp(38px,9vw,160px);height:1px;background:linear-gradient(90deg,#58f5ef,transparent 96%)}
+.exploded .lidar-callout{opacity:1}
+@media(min-width:781px){
+ .aisle.technical .lift-info{position:absolute;bottom:clamp(130px,23svh,400px);left:0}
+ .aisle.technical .lift-feature{bottom:-82px;white-space:nowrap}
+ .aisle.technical .aisle-bottom{justify-content:flex-end}
+}
+@media(max-width:780px){
+ .aisle.technical:before{background:linear-gradient(#0a1219ad,transparent 18%,transparent 52%,#101418 71%)}
+ .aisle.technical .lift-phase{font-size:clamp(1.9rem,7.4vw,3rem);max-width:none}
+ .aisle.technical .lift-feature{display:none}
+ .lidar-callout{font-size:.58rem;gap:3px}
+ .lidar-callout:before{width:32px}
+}
+
+@media (prefers-reduced-motion:reduce),(max-height:539px){.loaded .lift-hint,.lift-track{display:none}}
+@media(min-width:781px) and (max-height:660px){
+ .aisle.technical .lift-phase{font-size:clamp(2rem,7svh,3.6rem)}
+ .aisle.technical .lift-info{bottom:116px}
+ .aisle.technical .lift-feature{bottom:-52px}
+}

@@ -156,11 +156,12 @@
   }
 
   // Demonstration data only. Each zone has equal capacity, and each shift is independent.
-  const shifts=[
+  const demoShifts=[
     {start:6,received:320,output:[26,32,42,48,39,34,43,40],zones:[62,85,91,74]},
     {start:14,received:440,output:[48,46,54,57,61,47,39,36],zones:[94,88,98,80]},
     {start:22,received:184,output:[18,25,24,19,29,20,24,21],zones:[42,63,58,49]}
   ];
+  let shifts=demoShifts;
   const shiftsUI=Array.from(document.querySelectorAll('[data-shift]'));
   const tabs=Array.from(document.querySelectorAll('[data-tab]'));
   const read=(id,value)=>{$('[data-read="'+id+'"]').textContent=value};
@@ -174,15 +175,18 @@
     const ready=sum(output),queue=received-ready,occupancy=sum(zones)/zones.length;
     const data=flow?output:zones;
     const peak=data.indexOf(Math.max(...data));
-    const mins=Math.ceil(queue*120/sum(output.slice(-2)));
+    const rate=sum(output.slice(-2)),mins=rate?Math.ceil(queue*120/rate):null;
 
     read('hours',hour(start)+' – '+hour(start+8));
     read('total',received);read('ready',ready);read('queue',queue);read('used',occupancy+'%');
-    read('forecast',flow?tr(mins+' min para terminar',mins+' min to clear the queue'):
+    read('forecast',flow?queue===0?tr('Turno al día','Queue cleared'):mins===null?tr('Sin actividad reciente','No recent activity'):tr(mins+' min para terminar',mins+' min to clear the queue'):
       tr('Zona '+ 'ABCD'[peak]+' al '+zones[peak]+'%','Zone '+ 'ABCD'[peak]+' is '+zones[peak]+'% full'));
     read('analysis',flow?
+      queue===0?tr('Se prepararon todos los pedidos recibidos.','All incoming orders have been prepared.'):
+      mins===null?tr('Quedan '+queue+' pedidos. Sin salidas en las últimas dos horas no se puede estimar el tiempo restante.',queue+' orders remain. No estimate is available without output in the last two hours.'):
       tr('Tiempo estimado para preparar los '+queue+' pedidos pendientes al ritmo de las últimas dos horas, sin nuevas entradas.',
          'Estimated time for the '+queue+' pending orders at the pace of the last two hours, with no new arrivals.'):
+      Math.min(...zones)===100?tr('Todas las zonas están llenas.','All zones are full.'):
       tr('Orienta las próximas entradas a la zona '+ 'ABCD'[zones.indexOf(Math.min(...zones))]+', con un '+(100-Math.min(...zones))+'% de espacio libre.',
          'Route incoming goods to zone '+ 'ABCD'[zones.indexOf(Math.min(...zones))]+', with '+(100-Math.min(...zones))+'% free space.'));
     shiftsUI.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shift)));
@@ -200,7 +204,7 @@
     data.forEach((v,i)=>{
       const b=document.createElement('button');
       b.type='button';b.setAttribute('aria-label',detail(i));
-      b.style.setProperty('--amount',v/(flow?70:100));
+      b.style.setProperty('--amount',v/(flow?Math.max(70,...data):100));
       const amount=document.createElement('span'),tick=document.createElement('span');
       amount.textContent=v+(flow?'':'%');
       tick.textContent=flow?hour(start+i).slice(0,2):'ABCD'[i];
@@ -218,6 +222,14 @@
   const replay=window.dashboardMotion({
     root:$('.ops'),chart:bars,header:$('.ops-strip'),
     advance:()=>{shift=(shift+1)%shifts.length;update()}
+  });
+  const heading=$('.ops-ai h3').lastChild,note=$('.ops-ai small');
+  const demoHeading=heading.nodeValue,demoNote=note.textContent;
+  window.panelData('bodega',rows=>{
+    shifts=rows?rows.map(([start,received,...rest])=>({start,received,output:rest.slice(0,8),zones:rest.slice(8)})):demoShifts;
+    heading.nodeValue=rows?tr(' Análisis del turno',' Shift analysis'):demoHeading;
+    note.textContent=rows?tr('Cálculo local con los datos del turno.','Calculated locally from shift data.'):demoNote;
+    shift=0;mode='flow';update();
   });
   update();
 })();

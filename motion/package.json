@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "esbuild robot.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/robot-3d.js",
-    "build:arm": "esbuild arm.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/arm/viewer.js"
+    "build:arm": "esbuild arm.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/arm/viewer.js",
+    "build:warehouse": "esbuild warehouse.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/lift/scene.js"
   },
   "devDependencies": {
     "esbuild": "0.25.11",
