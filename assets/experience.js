@@ -16,12 +16,16 @@
   const saver=Boolean(navigator.connection?.saveData);
   let uhd=innerWidth*devicePixelRatio>1920 && !saver && innerWidth>720;
   let running=!reduced.matches&&!saver,chapter=-1,view=0,currentFilm;
-  const visible=new Set(),qualities=[];
+  const visible=new Map(),qualities=[];
   const filmSource=f=>'/assets/industrial/'+f.dataset.film+'-'+(uhd?'3840':'1920')+'.mp4';
   function playback(){
+    // When two clips intersect, decode only the one covering more of the viewport.
+    const cover=visible.get(hero)||0, stage=visible.get(pin)||0;
+    const active=stage>cover?currentFilm:$('.film-motion');
+    const minimum=Math.min(135,innerHeight*.22);
     for(const f of [$('.film-motion'),...films]){
       const v=f.querySelector('video');
-      const on=f===currentFilm?visible.has(pin):f.classList.contains('film-motion')&&visible.has(hero);
+      const on=f===active&&Math.max(cover,stage)>=minimum;
       if(!on||!running||document.hidden){if(!v.paused)v.pause();continue}
       const url=filmSource(f);
       if(v.getAttribute('src')!==url){
@@ -134,13 +138,22 @@
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
       for(const item of entries){
-        if(item.isIntersecting)visible.add(item.target);else visible.delete(item.target);
+        if(item.isIntersecting)visible.set(item.target,item.intersectionRect.height);else visible.delete(item.target);
       }
       document.body.classList.toggle('in-demo',visible.size>0);
       playback();request();
-    });
+    },{threshold:Array.from({length:21},(_,i)=>i/20)});
     [hero,pin,$('.ops')].forEach(e=>observer.observe(e));
-  }else{visible.add(hero);visible.add(pin);playback()}
+  }else{
+    const check=()=>{
+      for(const el of [hero,pin]){
+        const r=el.getBoundingClientRect();
+        visible.set(el,Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top)));
+      }
+      playback();
+    };
+    window.addEventListener('scroll',check,{passive:true});check();
+  }
 
   // Demonstration data only. Each zone has equal capacity, and each shift is independent.
   const shifts=[
