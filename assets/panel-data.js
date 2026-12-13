@@ -31,9 +31,9 @@
  }
  window.panelData=function(kind,onData){
   const ops=kind==='bodega';
-  const section=document.querySelector(ops?'.ops':'.q-demo');
-  const panel=section.querySelector(ops?'.wrap':'.suite-screen');
-  const strip=panel.querySelector(ops?'.ops-strip':'header');
+  const section=document.querySelector(ops?'#dashboard':'#saas');
+  const panel=section.querySelector('.suite-screen');
+  const strip=panel.querySelector('header');
   const status=strip.lastElementChild.firstChild,initial=status.nodeValue;
   const tools=document.createElement('div');
   tools.className='panel-tools';

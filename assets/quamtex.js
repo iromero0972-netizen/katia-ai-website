@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const root=document.querySelector('.q-demo');
+ const root=document.querySelector('#saas.q-demo');
  if(!root)return;
  const en=document.documentElement.lang==='en',t=(es,english)=>en?english:es;
  const narrow=matchMedia('(max-width:790px) and (orientation:portrait), (max-width:540px)');

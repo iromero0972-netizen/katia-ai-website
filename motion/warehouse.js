@@ -281,7 +281,7 @@ export async function warehouse(canvas){
  shadow(vehicle,0,-.25,2.26,4.8,.82);
  shadow(vehicle,0,-.19,4.3,5.8,.24);
  const tires=['FL','FR','RL','RR'].map(key=>vehicle.getObjectByName('wheel_'+key));
- tires.forEach(w=>shadow(vehicle,w.position.x,w.position.z,.56,.95,.92));
+ const contacts=tires.map(w=>shadow(vehicle,w.position.x,w.position.z,.56,.95,.92));
  const carriage=vehicle.getObjectByName('carriage');
  for(const side of ['L','R'])vehicle.getObjectByName('fork_'+side).position.x=side==='L'?.205:-.205;
  const load=at(scene,new T.Group());
@@ -351,11 +351,39 @@ export async function warehouse(canvas){
   }
  }
  batch(axle);batch(dock);
+ // The two forks slide apart on their own guides.
+ const forks=['L','R'].map(side=>vehicle.getObjectByName('fork_'+side));
  const mast=vehicle.getObjectByName('mast'),ax=tires.map(o=>o.position.x);
+ // A shallow service tray lives under the cover. Keep all its details rigid
+ // as one group when it is lifted clear of the chassis.
+ const tray=at(vehicle,new T.Group());
+ const alloy=std(0x9baab4,.66,.32),copper=std(0xe37d28,.32,.35);
+ box(tray,alloy,0,1.164,-.26,1.06,.036,1.94,.013);
+ for(let i=0;i<7;i++){
+  const z=-1.024+i*.254;
+  box(tray,steel,0,1.24,z,.93,.134,.239,.018);
+  box(tray,charcoal,0,1.312,z,.88,.016,.209,.006);
+  for(let j=0;j<5;j++)box(tray,alloy,.467,1.24,z+.04*(j-2),.013,.092,.012);
+  for(const side of [-1,1]){
+   cyl(tray,rubber,side*.329,1.337,z,.038,.039);
+   cyl(tray,alloy,side*.329,1.363,z,.024,.022);
+   if(i<6)box(tray,copper,side*.329,1.349,z+.127,.055,.012,.255,.004);
+  }
+ }
+ for(const side of [-1,1]){
+  box(tray,alloy,side*.498,1.215,-.26,.024,.077,1.89,.005);
+  for(const z of [-1.12,.63])cyl(tray,steel,side*.497,1.263,z,.018,.022);
+ }
+ batch(tray);
+ const keyLight=new T.DirectionalLight(0xfff5e1,0);
+ keyLight.position.set(6,4,5);scene.add(keyLight);
  const floorColor=floor.color.clone(),sky=scene.background.clone();
  const labelPoint=new T.Vector3();
  function separate(t){
-  const split=ease(.01,.122,t)*(1-ease(.166,.298,t));
+  // Stagger independent rigid assemblies and reverse their paths on return.
+  const split=clamp((t-.006)/.146)*(1-ease(.168,.306,t));
+  const optics=ease(0,.65,split),cover=ease(.12,.77,split);
+  const drive=ease(.23,.91,split),liftFrame=ease(.36,1,split);
   const studio=1-ease(.243,.35,t);
   const scan=ease(.166,.221,t)*(1-ease(.305,.352,t));
   const depth=1-.78*studio;
@@ -371,14 +399,21 @@ export async function warehouse(canvas){
   for(const [mat,alpha] of rings)mat.opacity=alpha*scan;
   const rig=1+.5*studio;
   sun.intensity=3.25*depth;fill.intensity=1.24*rig;
-  scene.environmentIntensity=.63-.22*studio;
+  keyLight.intensity=1.65*studio;
+  scene.environmentIntensity=.63+.1*studio;
+  tray.visible=cover>.04;
+  tray.position.y=.17*ease(.32,.96,split);
   guides.visible=split>.04;guideMat.opacity=split*.77;
-  axle.visible=split>.15;axle.scale.x=.4+split*.6;
-  hood.position.y=.58*split;
-  head.position.y=1.28*split;
+  axle.visible=drive>.01;axle.scale.x=.4+drive*.6;
+  hood.position.y=.72*cover;
+  head.position.y=1.28*optics;
   scanner.position.y=2.29+head.position.y;
-  mast.position.z=1+1.015*split;
-  tires.forEach((wheel,i)=>wheel.position.x=ax[i]+Math.sign(ax[i])*.83*split);
+  mast.position.z=1+1.015*liftFrame;
+  forks.forEach((fork,i)=>fork.position.x=(i?-1:1)*(.205+.16*ease(.6,1,split)));
+  tires.forEach((wheel,i)=>{
+   wheel.position.x=ax[i]+Math.sign(ax[i])*.83*drive;
+   contacts[i].position.x=wheel.position.x;
+  });
   return {split,studio};
  }
  let w=0,h=0,uhd=true,latest=0;
@@ -425,7 +460,8 @@ export async function warehouse(canvas){
   const startZ=3.68+1.94*narrow+split*1.68+1.1*narrow*split-1.24*ease(.01,.235,t);
   const transition=ease(.211,.35,t),blend=(a,b)=>a+(b-a)*transition;
   camera.position.set(blend(startX,x),blend(1.41+split*1.11,.98+1.25*ease(0,.48,p)+.82*ease(.56,.94,p)),z+blend(startZ,dz));
-  camera.lookAt(0,blend(1.06+.73*split+.19*narrow,.93),z+blend(.36+.58*split,.46+.57*(1-approach+withdraw)));
+  camera.lookAt(0,blend(1.06+.62*split+.19*narrow,.93),z+blend(.36+.58*split,.46+.57*(1-approach+withdraw)));
+  camera.zoom=1-.225*split*(1-narrow);
   camera.setViewOffset(w,h,-w*.14*studio*(1-narrow),h*.021*studio,w,h);
   renderer.render(scene,camera);
   labelPoint.set(0,2.37+head.position.y,z-.34).project(camera);

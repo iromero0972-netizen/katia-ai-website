@@ -194,3 +194,40 @@ body:has(.warehouse.in-aisle) .contact-launcher{visibility:hidden}
  .robot-cell.cinematic .lift-options,.robot-cell.cinematic .aisle-top h2,
  .robot-cell.cinematic .lift-telemetry,.robot-cell.cinematic .lift-label,.robot-cell.cinematic .lift-hint{zoom:1.55}
 }
+
+/* The cutaway is the first chapter of the forklift story. */
+.assembly-input{display:none}
+#montacargas .technical .assembly-input{display:block;padding:0;margin:12px 0 0;width:min(100%,295px);height:26px;accent-color:var(--gold);cursor:ew-resize;touch-action:pan-y;border:0;box-shadow:none;background:none}
+#montacargas .technical{cursor:ew-resize}
+#montacargas .technical .lift-phase{max-width:9ch}
+#montacargas .technical .lift-feature{bottom:-42px}
+#montacargas .technical .lift-telemetry a{cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ #montacargas.warehouse:not(.failed){height:calc(535svh - var(--head))}
+}
+@media(max-width:780px){
+ #montacargas .technical .lift-phase{max-width:none;margin:6px 0}
+ #montacargas .technical .lift-hint{display:none}
+ #montacargas .technical .assembly-input{width:100%;margin:0}
+ #montacargas .technical .aisle-bottom{gap:9px;padding-bottom:54px}
+}
+@media(max-height:539px){
+ #montacargas .technical .lift-feature,#montacargas .technical .lift-hint{display:none}
+ #montacargas .technical .lift-info{bottom:55px}
+}
+#montacargas .technical .lift-hint{max-width:40ch}
+#montacargas.cinematic .aisle-view canvas{visibility:visible;opacity:0;pointer-events:none}
+#montacargas .assembly-input:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+@media(max-width:780px){
+ #montacargas .technical .lift-track{bottom:21px}
+}
+
+@media(max-height:539px) and (prefers-reduced-motion:no-preference){
+ #montacargas:not(.failed) .aisle{position:sticky;top:var(--head);height:calc(100svh - var(--head))}
+ #montacargas .technical .aisle-view{height:100%}
+ #montacargas .technical .aisle-top{padding-top:8px}
+ #montacargas .technical .lift-info{position:absolute;left:0;bottom:24px;width:32%}
+ #montacargas .technical .lift-phase{font-size:clamp(1.2rem,3.3vw,2.4rem)}
+ #montacargas .technical .lift-label{display:none}
+ #montacargas .technical .aisle-bottom{padding-bottom:9px;flex-direction:row;justify-content:flex-end}
+}
