@@ -8,9 +8,12 @@
   const distance=stage.querySelector('[data-lift=distance]'),height=stage.querySelector('[data-lift=height]');
   const progress=stage.querySelector('[data-film-progress]');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  const mobile=matchMedia('(max-width:780px), (max-width:1024px) and (pointer:coarse), (max-width:960px) and (max-height:540px)');
+  const saver=!!navigator.connection?.saveData;
+  let manual=false,mobileFailed=false;
   const phases=en?['Autonomous motion.','Pallet pickup.','In transit.','At dispatch.']:['Movimiento autónomo.','Recogida del pallet.','En tránsito.','Entrega en despacho.'];
   const clamp=n=>Math.max(0,Math.min(n,1));
-  let studio,visible=false,frame=0,position=0,first=true,last=0,phase=-1,high=!navigator.connection?.saveData;
+  let studio,visible=false,frame=0,position=0,first=true,last=0,phase=-1,high=!mobile.matches&&!saver;
   let film=true,ready=false,nearby=false,targetTime=0,modelLoading=false;
   function resolution(){
    quality.textContent=high?'4K':'HD';quality.setAttribute('aria-pressed',String(high));
@@ -29,21 +32,38 @@
   }
   function loadFilm(){
    if(!nearby||reduce.matches)return;
-   const src='/assets/industrial/'+asset+'-'+(high?'3840':'1920')+'.mp4';
+   const variant=high?'3840':mobile.matches&&!mobileFailed?'mobile':'1920';
+   const src='/assets/industrial/'+asset+'-'+variant+'.mp4';
    if(video.getAttribute('src')===src&&!video.error)return;
    ready=false;
+   stage.style.removeProperty('--film-frame');
    section.classList.remove('loaded','failed');
+   video.muted=true;
+   video.preload='auto';
    video.src=src;video.load();
   }
+  // Some mobile browsers defer the first frame until a seek is requested.
+  video.addEventListener('loadedmetadata',()=>{
+   if(mobile.matches&&video.readyState<2&&Number.isFinite(video.duration)){
+    video.currentTime=Math.max(.001,position*(video.duration-1/24));
+   }
+  });
   video.addEventListener('loadeddata',()=>{
    ready=Number.isFinite(video.duration);
    if(film&&ready){section.classList.add('loaded');request()}
   });
-  video.addEventListener('seeked',seek);
+  video.addEventListener('seeked',()=>{
+   // Follow the frame that has actually decoded, even on a slow connection.
+   if(mobile.matches&&ready)stage.style.setProperty('--film-frame',video.currentTime/video.duration);
+   seek();
+  });
   video.addEventListener('error',()=>{
    ready=false;
    if(!film)return;
    if(high){high=false;resolution();loadFilm();return}
+   if(video.getAttribute('src')?.endsWith('-mobile.mp4')){
+    mobileFailed=true;loadFilm();return;
+   }
    modes[0].disabled=true;
    switchMode(false);
   });
@@ -77,7 +97,12 @@
   }
   modes.forEach(button=>button.addEventListener('click',()=>switchMode(button.dataset.mode==='film')));
   quality.addEventListener('click',()=>{
-   high=!high;resolution();if(film)loadFilm();request();
+   manual=true;high=!high;resolution();if(film)loadFilm();request();
+  });
+  mobile.addEventListener('change',()=>{
+   if(!manual)high=!mobile.matches&&!saver;
+   if(ready)stage.style.setProperty('--film-frame',video.currentTime/video.duration);
+   resolution();if(film)loadFilm();request();
   });
   function draw(now){
    frame=0;
@@ -92,11 +117,15 @@
    let next;
    if(film){
     if(ready){
-     targetTime=position*Math.max(0,video.duration-.022);
+     // Both seven-second shots have 24 distinct frames per second.
+     targetTime=mobile.matches
+      ?Math.round(position*(Math.round(video.duration*24)-1))/24
+      :position*Math.max(0,video.duration-.022);
      seek();
     }
     next=cues.filter(cue=>position>=cue).length;
-    progress.textContent=Math.round(position*100)+'%';
+    const percent=Math.round(position*100)+'%';
+    if(progress.textContent!==percent)progress.textContent=percent;
    }else if(robot){
     stage.style.setProperty('--travel',position);
     if(position!==p)request();
@@ -119,7 +148,7 @@
   const near=new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting)return;
    near.disconnect();nearby=true;if(film)loadFilm();
-  },{rootMargin:'1450px 0px'});
+  },{rootMargin:saver?'0px':mobile.matches?'420px 0px':'1450px 0px'});
   near.observe(section);
   const active=new IntersectionObserver(([entry])=>{
    visible=entry.isIntersecting;section.classList.toggle('in-aisle',visible);first=true;request();
@@ -128,7 +157,13 @@
   resolution();
   window.addEventListener('scroll',request,{passive:true});
   new ResizeObserver(resized).observe(stage);
-  reduce.addEventListener('change',()=>{if(film)loadFilm();resized()});
+  reduce.addEventListener('change',()=>{
+   if(reduce.matches){
+    stage.style.removeProperty('--film-frame');
+    if(film){section.classList.remove('loaded');ready=false;video.removeAttribute('src');video.load()}
+   }else if(film)loadFilm();
+   resized();
+  });
   document.addEventListener('visibilitychange',request);
  }
  mount(document.getElementById('montacargas'),'aisle',

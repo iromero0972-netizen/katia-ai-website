@@ -7,17 +7,27 @@
   if(!story)return;
   const clamp=n=>Math.min(1,Math.max(0,n));
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const compact=matchMedia('(max-height:580px), (max-width:760px) and (max-height:700px)');
+  const compact=matchMedia('(max-height:579px)');
   const hero=$('.industrial-hero'),pin=$('.story-pin');
   const chapters=[...story.querySelectorAll('[data-chapter]')], views=[...story.querySelectorAll('[data-view]')];
   const frames=[...story.querySelectorAll('.story-frame')];
   const films=[...story.querySelectorAll('.film')];
   const stop=$('.story-stop'), heroStop=$('.film-toggle');
   const saver=Boolean(navigator.connection?.saveData);
-  let uhd=innerWidth*devicePixelRatio>1920 && !saver && innerWidth>720;
+  const portrait=matchMedia('(max-width:760px) and (orientation:portrait)');
+  const mobile=matchMedia('(max-width:780px), (max-width:1024px) and (pointer:coarse), (max-width:960px) and (max-height:540px)');
+  const autoUhd=()=>innerWidth*devicePixelRatio>1920&&!saver&&!mobile.matches;
+  let uhd=autoUhd(),manualQuality=false;
+  const fallback=new WeakSet();
   let running=!reduced.matches&&!saver,chapter=-1,view=0,currentFilm;
   const visible=new Map(),qualities=[];
-  const filmSource=f=>'/assets/industrial/'+f.dataset.film+'-'+(uhd?'3840':'1920')+'.mp4';
+  function filmSource(f){
+    const cropped=portrait.matches&&!uhd&&!fallback.has(f);
+    f.classList.toggle('cropped',cropped);
+    return '/assets/industrial/'+f.dataset.film+'-'+(uhd?'3840':cropped?'mobile':'1920')+'.mp4';
+  }
+  mobile.addEventListener('change',()=>{if(!manualQuality)uhd=autoUhd();controls()});
+  portrait.addEventListener('change',playback);
   function playback(){
     // When two clips intersect, decode only the one covering more of the viewport.
     const cover=visible.get(hero)||0, stage=visible.get(pin)||0;
@@ -56,7 +66,7 @@
     const bar=document.createElement('div');bar.className='film-settings';
     btn.before(bar);
     const quality=document.createElement('button');quality.type='button';quality.className='quality';
-    quality.addEventListener('click',()=>{uhd=!uhd;controls()});
+    quality.addEventListener('click',()=>{manualQuality=true;uhd=!uhd;controls()});
     bar.append(quality,btn);qualities.push(quality);
     btn.addEventListener('click',()=>{running=!running;controls()});
   }
@@ -65,6 +75,7 @@
     v.addEventListener('playing',()=>f.classList.add('rolling'));
     v.addEventListener('error',()=>{
       f.classList.remove('rolling');
+      if(v.getAttribute('src')?.endsWith('-mobile.mp4')){fallback.add(f);playback();return}
       if(uhd&&v.getAttribute('src')?.includes('3840')){uhd=false;controls()}
     });
   }
@@ -92,7 +103,7 @@
   }
   function jump(n){
     const range=story.offsetHeight-pin.offsetHeight;
-    if(range>2){
+    if(story.classList.contains('pinned')&&range>2){
       const top=scrollY+story.getBoundingClientRect().top-parseFloat(getComputedStyle(pin).top);
       window.scrollTo({top:top+range*n/2,behavior:'instant'});
     }
@@ -107,7 +118,7 @@
     if(rect.top>innerHeight+100||rect.bottom<0)return;
     const top=parseFloat(getComputedStyle(pin).top);
     const range=rect.height-pin.offsetHeight;
-    if(range>2){
+    if(story.classList.contains('pinned')&&range>2){
       const p=clamp((top-rect.top)/range);
       select(p<.24?0:p<.66?1:2);
       pin.style.setProperty('--depth',Math.min(1,Math.abs(p-chapter*.5)*3));

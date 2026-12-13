@@ -1,0 +1,120 @@
+/* Vertical phone framing. Keep the moving object in full view over a soft extension
+   of the still, without decoding a second video. */
+@media (max-width:780px) and (min-height:540px) {
+  .warehouse.cinematic .aisle {
+    height:calc(100svh - var(--head));
+    --shot:url(industrial/aisle-1920.webp);
+    --focus-x:calc(49% + 18% * clamp(0,(var(--film-frame,0) - .31) * 1.65,1));
+    --shot-height:min(84vw,62%);
+  }
+  .robot-cell.cinematic .aisle {
+    --shot:url(industrial/robot-cell-1920.webp);
+    /* The box sweeps right during the turn, then returns toward center. */
+    --turn:clamp(0,(var(--film-frame,0) - .28) / .15,1);
+    --return:clamp(0,(var(--film-frame,0) - .5) / .47,1);
+    --focus-x:calc(28% + 52% * var(--turn) - 24% * var(--return));
+    --shot-height:min(90vw,62%);
+  }
+  .warehouse.cinematic .aisle-view {
+    inset:0;margin:0;max-height:none;height:100%;width:100%;mask-image:none;
+  }
+  .warehouse.cinematic .aisle-view::before {
+    content:"";position:absolute;inset:-32px;background:var(--shot) center/cover;
+    filter:blur(18px);opacity:.52;
+  }
+  .warehouse.cinematic .aisle-view :is(video,img) {
+    top:44%;bottom:auto;height:var(--shot-height);transform:translateY(-50%);
+    object-position:var(--focus-x) center;
+    mask-image:linear-gradient(transparent,#000 7% 93%,transparent);
+  }
+  .warehouse.cinematic .aisle:before {
+    background:linear-gradient(#070d14f5,#080e16a3 13%,transparent 28% 61%,#080e16db 76%,#080e16 98%);
+  }
+  .cinematic .aisle-top {padding-top:clamp(12px,2.5svh,24px)}
+  .lift-options .lift-quality {min-width:44px}
+  .lift-options .lift-modes button {height:40px;padding-inline:14px}
+  .cinematic .aisle-bottom {gap:clamp(10px,2svh,20px);padding-bottom:max(38px,5.5svh)}
+  .cinematic .aisle .lift-phase {font-size:clamp(1.54rem,7vw,2.25rem);margin:8px 0}
+  .cinematic .lift-label span:first-child {color:var(--gold)}
+  .cinematic .lift-telemetry a {min-height:44px;display:flex;align-items:center;padding-inline:18px}
+  .cinematic .lift-track {bottom:max(16px,2.5svh);height:4px;border-radius:8px;overflow:hidden}
+}
+@media (max-width:780px) and (min-height:540px) and (max-height:710px) {
+  .warehouse.cinematic .aisle {--shot-height:min(84vw,56%)}
+  .warehouse.cinematic .aisle-view :is(video,img) {top:45%}
+  .cinematic .aisle-bottom {gap:7px;padding-bottom:29px}
+  .cinematic .lift-track {bottom:12px}
+  .cinematic .aisle .lift-phase {margin:5px 0;font-size:clamp(1.36rem,6.7vw,1.8rem)}
+}
+@media (max-height:539px) and (orientation:landscape) and (max-width:960px) {
+  .warehouse.cinematic .aisle-view :is(video,img) {object-position:center}
+  .warehouse.cinematic .aisle-view {
+    width:100%;max-height:none;margin:0;mask-image:none;
+    background:radial-gradient(ellipse,#28333d,#080e15);
+  }
+  .cinematic .lift-label span:first-child {color:var(--gold)}
+}
+@media (max-width:760px) {
+  .film-motion :is(img,video) {filter:none}
+  .film-motion {--focus:73% center}
+  .film-deck .film-order {--focus:40% center}
+  .film-deck .film-assembly {--focus:50% center}
+  .film-deck .film-lift {--focus:53% center}
+  .film-deck :is(.film-logistics,.film-servers) {--focus:60% center}
+  .film.cropped video {object-position:center}
+  .story.pinned {height:calc(295svh - var(--head))}
+  .story .story-bottom {flex-wrap:nowrap;gap:18px}
+  .story .story-controls {gap:8px}
+  .story .story-controls button {flex:1;white-space:nowrap}
+  .story .story-link {
+    width:44px;height:44px;min-height:44px;justify-content:center;padding:0;
+    font-size:0;gap:0;border-radius:50%;border:1px solid #ffffff60;flex:none;
+  }
+  .story .story-views {margin-top:12px}
+  .story .story-views button {flex:auto}
+  /* Keep both privacy choices on one line, clear of the phone's home indicator. */
+  #katia-consent-banner {
+    inset:auto 10px max(10px,env(safe-area-inset-bottom))!important;
+    padding:12px 14px!important;font-size:13px!important;line-height:1.35!important;
+    background:#10161e!important;border-color:#ffffff45!important;
+  }
+  #katia-consent-banner strong {margin-bottom:3px!important}
+  #katia-consent-banner p {display:inline;margin:0 0 0 4px!important}
+  #katia-consent-banner a {color:#ffda52!important}
+  #katia-consent-banner div {margin-top:10px;gap:6px!important}
+  #katia-consent-banner button {
+    flex:1 1 auto;min-height:44px;padding:7px!important;background:#212934!important;
+    border:1px solid #ffffff61!important;font-size:13px;
+  }
+}
+@media (max-width:760px) and (max-height:700px) {
+  .story.pinned .story-layout {padding-block:9px 12px}
+  .story .story-bottom {margin-top:7px}
+  .story .story-frame h3 {font-size:clamp(1.55rem,7.5vw,1.95rem)}
+  .story .story-frame p:last-of-type {font-size:.87rem;line-height:1.36;margin-top:8px}
+  .story .story-views {margin-top:8px;gap:4px}
+}
+@media (max-width:780px) and (prefers-reduced-motion:no-preference) {
+  .service-stage video {transition:opacity .18s ease-out}
+  .warehouse.cinematic .aisle-view video {transition:opacity .2s ease-out}
+  .enhanced .story-copy {perspective:none}
+  .enhanced .story-frame {transition:opacity .18s,transform .38s cubic-bezier(.22,.74,.22,1)}
+  .enhanced .story-frame:not(.current) {transform:translateY(-12px)}
+  .enhanced .story-frame.current~.story-frame {transform:translateY(16px)}
+  .film-deck .film,.film-deck .film.on~.film {
+    transform:none;transition:opacity .42s ease,visibility 0s .42s;
+  }
+  .film-deck .film.on {transition-delay:0s}
+  .film-deck .film.on :is(img,video) {scale:calc(1 + var(--depth,0)*.036)}
+  .film-deck .film :is(img,video) {transition:opacity .24s,scale .34s ease-out}
+  ::view-transition-old(root) {animation:page-away .24s ease-in both}
+  ::view-transition-new(root) {animation:mobile-enter .32s ease-out both}
+  @keyframes mobile-enter {from{opacity:0;transform:translateY(16px)}}
+  @supports (animation-timeline:view()) {
+    .warehouse.cinematic .aisle-view {
+      animation:shot-arrive linear both;animation-timeline:view();
+      animation-range:entry 0% entry 85%;
+    }
+    @keyframes shot-arrive {from{opacity:.54;transform:scale(1.065)}to{opacity:1;transform:none}}
+  }
+}
