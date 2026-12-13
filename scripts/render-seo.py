@@ -119,6 +119,22 @@ def project_cards(ids,lang):
         cards.append(f'<article class="detail-project{(" detail-project--scope" if not p["image"] else "")}">{art}<span class="detail-project-status">{STATUS[p["status"]][lang]}</span><h3><a href="/{path}">{esc(name)}</a></h3><p>{esc(p["summary"][lang])}</p><a class="text-link" href="/{path}">{choose(lang,"Conocer el proyecto","Explore project")}{ARROW}</a></article>')
     return '<div class="detail-projects">'+''.join(cards)+'</div>'
 
+# Use the same 3D artwork as the homepage. Keep the original photos for social previews.
+SERVICE_ART = {
+    'photos/finance': 'planner',
+    'photos/support': 'robot',
+    'editorial/devices': 'cursor',
+    'editorial/retail': 'target',
+    'photos/consulting': 'search',
+    'editorial/documents': 'reports',
+}
+
+def service_visual(service, lang):
+    art = SERVICE_ART.get(service['image'])
+    if not art:
+        return f'<figure class="detail-photo">{picture(service["image"],service["alt"][lang],True)}</figure>'
+    return f'<figure class="detail-photo service-object"><img src="/assets/hero/{art}.webp" width="520" height="520" alt="" fetchpriority="high"></figure>'
+
 def faq_html(faq):
     return ''.join(f'<details class="detail-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
 
@@ -126,7 +142,7 @@ for lang in (0,1):
     home=('en.html' if lang else 'index.html');hub=choose(lang,'servicios.html','services.html');phub=choose(lang,'proyectos.html','projects.html')
     for s in SERVICES:
         path=s['paths'][lang];name=s['name'][lang];crumbs=[(choose(lang,'Inicio','Home'),home),(choose(lang,'Servicios','Services'),hub),(name,path)]
-        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston & Katy · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Solicita tu diagnóstico de 30 minutos","Request your 30-minute consultation")}{ARROW}</a></div><figure class="detail-photo">{picture(s["image"],s["alt"][lang],True)}</figure></div></section>'
+        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston & Katy · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Solicita tu diagnóstico de 30 minutos","Request your 30-minute consultation")}{ARROW}</a></div>{service_visual(s,lang)}</div></section>'
         outcomes=s['outcomesEn' if lang else 'outcomes'];steps=s['stepsEn' if lang else 'steps']
         tiles=''.join(f'<article class="detail-card"><span class="detail-number">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(copy)}</p></article>' for i,(title,copy) in enumerate(outcomes,1))
         main+=f'<section class="detail-section soft"><div class="wrap"><h2>{choose(lang,"Una solución con propósito.","A solution with a purpose.")}</h2><p class="detail-lead">{esc(s["problem"][lang])}</p><div class="detail-grid">{tiles}</div></div></section>'
