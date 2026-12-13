@@ -27,3 +27,6 @@ index_backup_*.html
 *.pem
 *.key
 credentials*.json
+
+# Local motion build dependencies
+motion/node_modules/

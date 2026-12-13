@@ -1,0 +1,33 @@
+/* Native transitions keep links, history and page loading under browser control. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  .site-header{view-transition-name:katia-header}
+  .site-header .brand{view-transition-name:katia-wordmark}
+  ::view-transition-group(katia-header),::view-transition-group(katia-wordmark){animation-duration:.32s;z-index:2}
+  ::view-transition-old(root){animation:page-away .38s ease-in both}
+  ::view-transition-new(root){animation:page-in .49s cubic-bezier(.22,.72,.19,1) both}
+  ::view-transition-group(root){overflow:clip}
+  @keyframes page-away {to{opacity:.4;transform:translateY(-3%) scale(.984)}}
+  @keyframes page-in {from{clip-path:inset(100% 0 0 round 42px);transform:translateY(6%)}to{clip-path:inset(0 round 0);transform:none}}
+  .visual-practice.has-photo .practice-photo img,.detail-photo img,.project-cover-intro>.wrap:after {transition:transform .6s cubic-bezier(.2,.67,.23,1)}
+  .visual-practice.has-photo:hover .practice-photo img {transform:translateY(-6%) rotate(-6deg) scale(1.06)}
+  .detail-photo.service-object:hover img{transform:rotate(5deg) scale(1.05)}
+  @supports (animation-timeline:view()) {
+    .section-top h2,.ops-heading h2,.detail-section h2,.next-step h2,.firm-intro h2,.delivery-visual h2 {
+      animation:title-in linear both;animation-timeline:view();animation-range:entry 0% entry 95%;
+    }
+    .editorial-home .visual-practice.has-photo,.world-card,.home-project-identity,.delivery-cards li,.detail-card,.ops-panel,.project-full-cover {
+      animation:card-in linear both;animation-timeline:view();animation-range:entry 0% entry 37%;
+    }
+    .editorial-home .visual-practice:nth-child(2),.world-card:nth-child(even),.detail-card:nth-child(2){animation-range:entry 0% entry 46%}
+    .editorial-home .visual-practice:nth-child(3),.world-card:nth-child(3n),.detail-card:nth-child(3){animation-range:entry 0% entry 53%}
+    .editorial-home .service-stage{animation:lift-away linear both;animation-timeline:view();animation-range:exit 10% exit 95%}
+    @keyframes title-in{from{opacity:.35;translate:0 20px;clip-path:inset(0 0 50%)}to{opacity:1;translate:0;clip-path:inset(0 -5% -8%)}}
+    @keyframes card-in{from{opacity:.42;translate:0 42px;scale:.965;rotate:-1.5deg}to{opacity:1;translate:0;scale:1;rotate:0deg}}
+    @keyframes lift-away{to{opacity:.48;translate:0 -5%;scale:.96}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html:focus-within,html{scroll-behavior:auto}
+  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}
+}

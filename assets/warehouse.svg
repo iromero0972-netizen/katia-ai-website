@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#c2c7cc" stroke-width="3" stroke-linejoin="round">
+ <defs>
+  <g id="shelf"><path d="M0 0h440v66H0Z" fill="#232932"/><path stroke="#ffd051" stroke-width="6" d="M0 63h440"/>
+   <g fill="#687480" stroke="#d0d6de"><path d="M20 14h72v44H20zM128 10h78v48h-78zM238 12h74v46h-74zM346 13h71v45h-71z"/></g>
+  </g>
+ </defs>
+ <g transform="matrix(1 .09 0 1 99 20)"><use href="#shelf"/><use href="#shelf" y="66"/><use href="#shelf" y="132"/></g>
+ <path d="M99 218 10 334l473 56 56-133z" fill="#2d3034"/>
+ <path d="m53 307 413 47" stroke-dasharray="14 9" stroke="#ffd030"/>
+ <g stroke="#ffca16" stroke-width="25"><path d="M84 255 58 139l97 25" /><path d="M147 177v20h37v-20" stroke-width="6"/></g>
+ <g fill="#222"><circle cx="84" cy="255" r="18"/><circle cx="58" cy="139" r="16"/><circle cx="155" cy="164" r="13"/></g>
+ <path d="M325 310V152h16v138h-16M214 313h120" stroke-width="9"/>
+ <path d="M344 239h50v-52h51l18 117H344Z" fill="#ffbe20"/>
+ <path d="M234 232h81v74h-81Z" fill="#687480"/><path d="M274 232v26" stroke="#ffca16" stroke-width="9"/>
+ <g fill="#17191b"><circle cx="371" cy="305" r="20"/><circle cx="438" cy="305" r="20"/></g>
+</svg>
