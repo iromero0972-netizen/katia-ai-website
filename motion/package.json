@@ -2,7 +2,8 @@
   "name": "katia-motion",
   "private": true,
   "scripts": {
-    "build": "esbuild robot.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/robot-3d.js"
+    "build": "esbuild robot.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/robot-3d.js",
+    "build:arm": "esbuild arm.js --bundle --format=esm --target=es2020 --minify --outfile=../assets/arm/viewer.js"
   },
   "devDependencies": {
     "esbuild": "0.25.11",

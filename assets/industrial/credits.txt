@@ -38,3 +38,9 @@ servers     https://www.pexels.com/video/close-up-of-a-cpu-7140928/
 logistics   https://www.pexels.com/video/automated-warehouse-with-robotics-in-action-32386624/
 assembly    https://www.pexels.com/video/industrial-robotics-in-action-in-modern-facility-32386518/
 lift        https://www.pexels.com/video/efficient-warehouse-operations-with-forklift-drivers-31352808/
+
+3D · LR Mate 200iD · visual meshes & joint frames (adapted)
+ROS-Industrial / TU Delft Robotics Institute · BSD · /assets/arm/LICENSE.txt
+https://github.com/ros-industrial/fanuc/tree/d8f42bd73584b255df87098395512538882caea1/fanuc_lrmate200id_support
+Lighting · Studio Small 08 · Poly Haven · CC0 · https://polyhaven.com/a/studio_small_08
+Three.js · MIT · /assets/three-license.txt

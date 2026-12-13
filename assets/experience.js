@@ -21,7 +21,8 @@
   function playback(){
     // When two clips intersect, decode only the one covering more of the viewport.
     const cover=visible.get(hero)||0, stage=visible.get(pin)||0;
-    const active=stage>cover?currentFilm:$('.film-motion');
+    const studioOpen=hero.classList.contains('show-arm');
+    const active=stage>cover?currentFilm:studioOpen?null:$('.film-motion');
     const minimum=Math.min(135,innerHeight*.22);
     for(const f of [$('.film-motion'),...films]){
       const v=f.querySelector('video');
@@ -135,6 +136,7 @@
   window.addEventListener('resize',request);
   window.addEventListener('scroll',request,{passive:true});
   document.addEventListener('visibilitychange',playback);
+  hero.addEventListener("armview",playback);
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
       for(const item of entries){
