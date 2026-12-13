@@ -270,18 +270,13 @@ export async function warehouse(canvas){
  cyl(body,glass,0,2.29,-.34,.146,.115);
  cyl(body,yellow,0,2.37,-.34,.153,.054);
  cyl(body,charcoal,0,2.407,-.34,.121,.023);
- const hood=at(vehicle,new T.Group()),head=at(vehicle,new T.Group());
- for(const part of [...body.children]){
-   if(part.position.y>1.61&&Math.abs(part.position.x)<.19&&part.position.z<-.28)head.add(part);
-   else if(part.position.y>1.095)hood.add(part);
- }
- batch(body);batch(hood);batch(head);
+ batch(body);
  const scanner=at(vehicle,new T.Group(),0,2.29,-.34);
  box(scanner,led,0,0,.146,.038,.042,.007);
  shadow(vehicle,0,-.25,2.26,4.8,.82);
  shadow(vehicle,0,-.19,4.3,5.8,.24);
  const tires=['FL','FR','RL','RR'].map(key=>vehicle.getObjectByName('wheel_'+key));
- const contacts=tires.map(w=>shadow(vehicle,w.position.x,w.position.z,.56,.95,.92));
+ tires.forEach(w=>shadow(vehicle,w.position.x,w.position.z,.56,.95,.92));
  const carriage=vehicle.getObjectByName('carriage');
  for(const side of ['L','R'])vehicle.getObjectByName('fork_'+side).position.x=side==='L'?.205:-.205;
  const load=at(scene,new T.Group());
@@ -298,124 +293,10 @@ export async function warehouse(canvas){
  }
  for(const s of [-1,1])box(load,rubber,s*.254,.602,0,.016,.926,1.187,.002);
  batch(load);
- const finishes=new Map();
- load.traverse(part=>{
-  if(!part.isMesh)return;
-  const m=part.material;
-  if(!finishes.has(m))finishes.set(m,m.clone());
-  part.material=finishes.get(m);
- });
  const loadShadow=shadow(scene,0,0,1.68,2.09,.8);
- // Presentation stage: separate the scanner, control housing, drive axles and mast,
- // then seat the components before the vehicle moves. The dock stays in world space.
- const dock=at(scene,new T.Group(),0,0,-7.56);
- const edge=lit(0x64fffb),nav=lit(0x164044);
- const slab=std(0x18252b,.62,.27);
- box(dock,slab,0,-.029,.36,3.86,.064,5.36,.025);
- for(const side of [-1,1]){
-  box(dock,edge,1.92*side,.006,.36,.022,.008,5.30);
-  box(dock,edge,0,.006,.36+side*2.65,3.84,.008,.022);
-  for(let k=-12;k<=12;k++){
-   box(dock,nav,1.81*side,.006,.36+k*.2,k%4===0?.19:.087,.008,.009);
-  }
- }
- const beam=at(dock,new T.Group(),0,.07,.20);
- const rings=[];
- for(const [r,t,opacity] of [[2.02,.009,1],[2.05,.003,.9],[2.13,.002,.8],[2.02,.038,.17],[2.02,.105,.05]]){
-  const mat=new T.MeshBasicMaterial({color:0x57fff3,transparent:true,opacity,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
-  const ring=mesh(beam,new T.TorusGeometry(r,t,8,144),mat);
-  ring.rotation.x=half;ring.scale.y=1.25;rings.push([mat,opacity]);
- }
- const glow=new T.PointLight(0x50ffff,6,4);beam.add(glow);
- const halo=new T.PointLight(0x75f9fa,8,3.5);halo.position.set(1.6,0,.55);beam.add(halo);
- const guideMat=new T.LineDashedMaterial({color:0x77f9fa,dashSize:.058,gapSize:.032,transparent:true,opacity:.82});
- const guides=at(vehicle,new T.Group());
- function guide(x,y,z,X,Y,Z){
-  const g=new T.BufferGeometry().setFromPoints([new T.Vector3(x,y,z),new T.Vector3(X,Y,Z)]);
-  const l=new T.Line(g,guideMat);l.computeLineDistances();guides.add(l);
- }
- guide(0,1.38,-.34,0,3.69,-.34);
- for(const s of [-1,1]){
-  guide(s*.4,1.04,-.91,s*.4,1.89,-.91);
-  guide(s*.4,1.04,.51,s*.4,1.89,.51);
-  guide(s*.43,.82,.86,s*.43,.82,2.07);
- }
- const axle=at(vehicle,new T.Group());
- for(const [y,z] of [[.335,.72],[.27,-.86]]){
-  guide(-1.42,y,z,1.42,y,z);
-  cyl(axle,steel,0,y,z,.082,1.86).rotation.z=half;
-  for(const s of [-1,1]){
-   cyl(axle,silver,s*.82,y,z,.164,.086).rotation.z=half;
-   cyl(axle,charcoal,s*.909,y,z,.12,.066).rotation.z=half;
-   for(let a=0;a<6;a++)cyl(axle,silver,s*.955,y+.085*Math.cos(a*pi/3),z+.085*Math.sin(a*pi/3),.018,.041).rotation.z=half;
-  }
- }
- batch(axle);batch(dock);
- // The two forks slide apart on their own guides.
- const forks=['L','R'].map(side=>vehicle.getObjectByName('fork_'+side));
- const mast=vehicle.getObjectByName('mast'),ax=tires.map(o=>o.position.x);
- // A shallow service tray lives under the cover. Keep all its details rigid
- // as one group when it is lifted clear of the chassis.
- const tray=at(vehicle,new T.Group());
- const alloy=std(0x9baab4,.66,.32),copper=std(0xe37d28,.32,.35);
- box(tray,alloy,0,1.164,-.26,1.06,.036,1.94,.013);
- for(let i=0;i<7;i++){
-  const z=-1.024+i*.254;
-  box(tray,steel,0,1.24,z,.93,.134,.239,.018);
-  box(tray,charcoal,0,1.312,z,.88,.016,.209,.006);
-  for(let j=0;j<5;j++)box(tray,alloy,.467,1.24,z+.04*(j-2),.013,.092,.012);
-  for(const side of [-1,1]){
-   cyl(tray,rubber,side*.329,1.337,z,.038,.039);
-   cyl(tray,alloy,side*.329,1.363,z,.024,.022);
-   if(i<6)box(tray,copper,side*.329,1.349,z+.127,.055,.012,.255,.004);
-  }
- }
- for(const side of [-1,1]){
-  box(tray,alloy,side*.498,1.215,-.26,.024,.077,1.89,.005);
-  for(const z of [-1.12,.63])cyl(tray,steel,side*.497,1.263,z,.018,.022);
- }
- batch(tray);
- const keyLight=new T.DirectionalLight(0xfff5e1,0);
- keyLight.position.set(6,4,5);scene.add(keyLight);
- const floorColor=floor.color.clone(),sky=scene.background.clone();
- const labelPoint=new T.Vector3();
- function separate(t){
-  // Stagger independent rigid assemblies and reverse their paths on return.
-  const split=clamp((t-.006)/.146)*(1-ease(.168,.306,t));
-  const optics=ease(0,.65,split),cover=ease(.12,.77,split);
-  const drive=ease(.23,.91,split),liftFrame=ease(.36,1,split);
-  const studio=1-ease(.243,.35,t);
-  const scan=ease(.166,.221,t)*(1-ease(.305,.352,t));
-  const depth=1-.78*studio;
-  scene.fog.density=.028+.053*studio;
-  scene.fog.color.copy(sky).multiplyScalar(.012+.72*(1-studio));
-  floor.color.copy(floorColor).multiplyScalar(depth);
-  ground.position.y=-.068*studio;
-  dock.visible=studio>0;
-  dock.position.y=-.088*(1-studio);
-  beam.visible=scan>0;
-  beam.position.y=.09+2.56*ease(.178,.345,t);
-  glow.intensity=scan*9;halo.intensity=scan*6;
-  for(const [mat,alpha] of rings)mat.opacity=alpha*scan;
-  const rig=1+.5*studio;
-  sun.intensity=3.25*depth;fill.intensity=1.24*rig;
-  keyLight.intensity=1.65*studio;
-  scene.environmentIntensity=.63+.1*studio;
-  tray.visible=cover>.04;
-  tray.position.y=.17*ease(.32,.96,split);
-  guides.visible=split>.04;guideMat.opacity=split*.77;
-  axle.visible=drive>.01;axle.scale.x=.4+drive*.6;
-  hood.position.y=.72*cover;
-  head.position.y=1.28*optics;
-  scanner.position.y=2.29+head.position.y;
-  mast.position.z=1+1.015*liftFrame;
-  forks.forEach((fork,i)=>fork.position.x=(i?-1:1)*(.205+.16*ease(.6,1,split)));
-  tires.forEach((wheel,i)=>{
-   wheel.position.x=ax[i]+Math.sign(ax[i])*.83*drive;
-   contacts[i].position.x=wheel.position.x;
-  });
-  return {split,studio};
- }
+ // Keep the vehicle assembled for the entire route.
+ scene.fog.color.copy(scene.background).multiplyScalar(.732);
+ scene.environmentIntensity=.63;
  let w=0,h=0,uhd=true,latest=0;
  function resize(){
   const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -432,10 +313,8 @@ export async function warehouse(canvas){
   camera.fov=2*Math.atan(Math.tan(vfov*pi/360)*crop)*180/pi;
   camera.updateProjectionMatrix();
  }
- function draw(t){
-  latest=t;
-  const p=clamp((t-.35)/.65);
-  const {split,studio}=separate(t);
+ function draw(p){
+  latest=p;
   const approach=ease(.01,.215,p),travel=ease(.30,.785,p),withdraw=ease(.873,.999,p);
   const z=-7.56+2.16*approach+11.1*travel-1.84*withdraw;
   const lift=.225*(ease(.215,.30,p)-ease(.785,.87,p));
@@ -443,29 +322,17 @@ export async function warehouse(canvas){
   carriage.position.y=.056+lift;
   tires.forEach((t,i)=>t.rotation.x=z/(i<2?.335:.27));
   load.position.set(0,lift,-3.48+11.1*travel);
-  const reveal=ease(.25,.345,t);
-  load.visible=loadShadow.visible=reveal>0;
-  for(const mat of finishes.values()){
-   mat.opacity=reveal;
-   if(mat.transparent!==(reveal<1)){mat.transparent=reveal<1;mat.needsUpdate=true}
-  }
-  loadShadow.position.z=load.position.z;loadShadow.material.opacity=reveal*(.88-lift*1.35);
+  loadShadow.position.z=load.position.z;loadShadow.material.opacity=.88-lift*1.35;
   sun.position.set(-5,9,z+4);sun.target.position.set(0,.3,z);
   scanner.rotation.y=p*94;
   const turn=ease(0,1,p);
   const narrow=clamp((1.7-canvas.clientWidth/canvas.clientHeight)/.85);
   const x=3.34+1.04*Math.sin(p*pi)-.53*narrow;
   const dz=5.08-7.44*turn+1.15*ease(.64,.98,p)+narrow*(2.36+6.3*turn);
-  const startX=4.16-.97*narrow;
-  const startZ=3.68+1.94*narrow+split*1.68+1.1*narrow*split-1.24*ease(.01,.235,t);
-  const transition=ease(.211,.35,t),blend=(a,b)=>a+(b-a)*transition;
-  camera.position.set(blend(startX,x),blend(1.41+split*1.11,.98+1.25*ease(0,.48,p)+.82*ease(.56,.94,p)),z+blend(startZ,dz));
-  camera.lookAt(0,blend(1.06+.62*split+.19*narrow,.93),z+blend(.36+.58*split,.46+.57*(1-approach+withdraw)));
-  camera.zoom=1-.225*split*(1-narrow);
-  camera.setViewOffset(w,h,-w*.14*studio*(1-narrow),h*.021*studio,w,h);
+  camera.position.set(x,.98+1.25*ease(0,.48,p)+.82*ease(.56,.94,p),z+dz);
+  camera.lookAt(0,.93,z+.46+.57*(1-approach+withdraw));
   renderer.render(scene,camera);
-  labelPoint.set(0,2.37+head.position.y,z-.34).project(camera);
-  return {split,studio,p,point:[labelPoint.x,labelPoint.y],distance:2.16*approach+11.1*travel+1.84*withdraw,lift};
+  return {p,distance:2.16*approach+11.1*travel+1.84*withdraw,lift};
  }
  return {draw,resize,quality(enabled){uhd=enabled;resize();draw(latest)}};
 }
