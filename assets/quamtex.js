@@ -159,7 +159,7 @@
   if(!visible){stop();manual=false;return}
   if(!manual)follow();else request();
  });
- observer.observe(pin);
+ observer.observe(root);
  // Focusing a card or closing a dialog can scroll the browser automatically.
  // Resume the tour only when the visitor navigates the page again.
  function resume(){

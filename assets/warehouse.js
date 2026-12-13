@@ -192,7 +192,8 @@
   const active=new IntersectionObserver(([entry])=>{
    visible=entry.isIntersecting;section.classList.toggle('in-aisle',visible);first=true;request();
   });
-  active.observe(stage);
+  // Observe the full scroll range. Sticky children can lose intersection on resize.
+  active.observe(section);
   resolution();
   window.addEventListener('scroll',request,{passive:true});
   new ResizeObserver(resized).observe(stage);

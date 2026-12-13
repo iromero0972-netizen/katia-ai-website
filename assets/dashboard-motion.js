@@ -153,7 +153,7 @@
   visible=entry.isIntersecting;root.classList.toggle('q-active',visible);
   if(!visible){if(playing)setPlay(false);manual=false;return}
   follow();
- }).observe(pin);
+ }).observe(root);
  window.addEventListener('scroll',follow,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false);else request()});
  if(reduced.matches)jump(7);
