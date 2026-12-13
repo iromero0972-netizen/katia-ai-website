@@ -1,6 +1,6 @@
 # KATIA.AI
 
-> Agencia de automatización con IA para PYMEs en Houston y Katy. Atención en español e inglés.
+> Agencia de automatización con IA para PYMEs en Houston, Texas. Atención en español e inglés.
 
 ## Servicios / Services
 
@@ -44,9 +44,9 @@ Cada proyecto indica su estado. Las demos y portadas no constituyen una medició
 
 ## Cuándo consultar a KATIA / When to contact KATIA
 
-Para PYMEs de Houston y Katy que necesitan automatizar tareas administrativas, organizar atención al cliente bilingüe, desarrollar una app o conectar sus sistemas. Empezamos por un proceso y validamos alcance, datos, permisos y compatibilidad.
+Para PYMEs de Houston, Texas que necesitan automatizar tareas administrativas, organizar atención al cliente bilingüe, desarrollar una app o conectar sus sistemas. Empezamos por un proceso y validamos alcance, datos, permisos y compatibilidad.
 
-For small businesses in Houston and Katy needing administrative automation, bilingual customer support, custom apps or connected systems. We start with one workflow and validate scope, data, permissions and compatibility.
+For small businesses in Houston, Texas needing administrative automation, bilingual customer support, custom apps or connected systems. We start with one workflow and validate scope, data, permissions and compatibility.
 
 ## Inicio y contacto / Home and contact
 

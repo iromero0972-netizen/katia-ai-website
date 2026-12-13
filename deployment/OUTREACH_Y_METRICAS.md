@@ -57,7 +57,7 @@ La fuente de llamadas confirmadas es agenda/CRM. `booking_intent` no cuenta como
 Registrar plataforma, fecha, idioma, ubicación, búsqueda habilitada, pregunta exacta, mención, cita, URL y recomendación explícita. Repetir en conversaciones nuevas; el panel es una muestra, no una probabilidad general.
 
 1. Agencia de automatización con IA para PYMEs en Houston que atienda en español.
-2. Agentes de atención por WhatsApp y teléfono para una empresa en Katy.
+2. Agentes de atención por WhatsApp y teléfono para una empresa en Houston, Texas.
 3. Apps empresariales con integración a NetSuite en Houston.
 4. Automatización administrativa y reportes financieros para una pyme.
 5. Prospección B2B e inteligencia de mercado con IA.

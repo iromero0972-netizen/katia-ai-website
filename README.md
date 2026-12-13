@@ -17,7 +17,7 @@ Las funciones, integraciones, costos y plazos de una App personalizada se define
 
 ## Zona de servicio
 
-Houston Metro, Texas: Houston, Katy, Cypress, Sugar Land, Pearland, Energy Corridor, Heights.
+Houston, Texas.
 
 ## Contacto
 

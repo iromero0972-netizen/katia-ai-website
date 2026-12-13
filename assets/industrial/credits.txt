@@ -1,0 +1,40 @@
+# KATIA · Fotografía industrial
+
+Fotografías de referencia bajo la [licencia de Unsplash](https://unsplash.com/license). Las instalaciones pertenecen a terceros. No representan proyectos de KATIA.
+
+| Serie | Crédito y fuente | Resolución de origen |
+| --- | --- | --- |
+| arm | [Guille B](https://unsplash.com/photos/a-yellow-robot-sitting-on-top-of-a-table-ECUSBOlzoDM) | 5985 × 4160 |
+| chip | [Alexandre Debiève](https://unsplash.com/photos/macro-photography-of-black-circuit-board-FO7JIlwjOtU) | 5530 × 3687 |
+| warehouse | [Adrian Sulyok](https://unsplash.com/photos/yellow-and-white-plastic-box-lot-sczNLg6rrhQ) | 4822 × 3215 |
+| line | [Salvador Escalante](https://unsplash.com/photos/a-machine-is-moving-a-conveyor-belt-in-a-factory-ptENE6_fjvQ) | 6000 × 3376 |
+| agv | [Homa Appliances](https://unsplash.com/photos/an-orange-and-black-vehicle-in-a-garage-nGhInlMrSWs) | 6000 × 4002 |
+| forklift | [Solømen](https://unsplash.com/photos/a-forklift-with-a-stack-of-boxes-on-top-of-it-9zlj0JnBxHw) | 6000 × 4000 |
+| data | [Luke Chesser](https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00) | 4810 × 3207 |
+| team | [Dylan Gillis](https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY) | 5472 × 3648 |
+| city | [Sean Pollock](https://unsplash.com/photos/low-angle-photo-of-city-high-rise-buildings-during-daytime-PhYq704ffdA) | 6000 × 4000 |
+| finance | [Scott Graham](https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA) | 7360 × 4912 |
+| software | [Fotis Fotopoulos](https://unsplash.com/photos/two-black-flat-screen-computer-monitors-LJ9KY8pIH3E) | 6000 × 4000 |
+| headset | [Petr Macháček](https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk) | 5065 × 3377 |
+| consulting | [Headway](https://unsplash.com/photos/person-gesturing-during-meeting-with-laptop-5QgIuuBxKwM) | 5472 × 3648 |
+| plant | [Hyundai Motor Group](https://unsplash.com/photos/a-factory-filled-with-lots-of-machines-and-boxes-h2rWePLKxvs) | 4000 × 2247 |
+| rack | [Paul Hanaoka](https://unsplash.com/photos/a-long-hallway-with-glass-doors-leading-to-another-room-s0XabTAKvak) | 4747 × 3165 |
+| picking | [Salah Ait Mokhtar](https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-boxes-kmxNKw2Q_-w) | 6720 × 4480 |
+| coffee | [Fahmi Fakhrudin](https://unsplash.com/photos/person-making-latte-art-nzyzAUsbV0M) | 5824 × 3259 |
+| salon | [Adam Winger](https://unsplash.com/photos/hairstylist-blow-drying-client-hair-FkAZqQJTbXM) | 6016 × 4016 |
+| retail | [Clark Street Mercantile](https://unsplash.com/photos/clothes-store-interior-P3pI6xzovu0) | 7360 × 4912 |
+| build | [Jeriden Villegas](https://unsplash.com/photos/man-in-orange-and-black-vest-wearing-white-helmet-holding-yellow-and-black-power-tool-VLPUm5wP5Z0) | 6000 × 4000 |
+| baker | [Nadya Spetnitskaya](https://unsplash.com/photos/person-making-dough-beside-brown-wooden-rolling-pin-tOYiQxF9-Ys) | 5148 × 3432 |
+
+Versiones WebP servidas por Unsplash a 3840 × 2160, 1920 × 1080 y 1280 × 720. Ninguna se amplió por encima de la resolución de origen.
+
+Material audiovisual de referencia · Pexels · https://www.pexels.com/license/
+Grabaciones UHD de terceros. No muestran instalaciones ni implementaciones de KATIA.
+Reference footage from third parties. The videos do not depict KATIA deployments.
+
+motion      https://www.pexels.com/video/robotic-arm-in-modern-factory-setting-32386529/
+order       https://www.pexels.com/video/working-men-warehouse-job-4281237/
+servers     https://www.pexels.com/video/close-up-of-a-cpu-7140928/
+logistics   https://www.pexels.com/video/automated-warehouse-with-robotics-in-action-32386624/
+assembly    https://www.pexels.com/video/industrial-robotics-in-action-in-modern-facility-32386518/
+lift        https://www.pexels.com/video/efficient-warehouse-operations-with-forklift-drivers-31352808/

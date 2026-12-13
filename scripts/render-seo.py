@@ -59,8 +59,8 @@ def metadata(html,meta,lang,crumbs=None,entity=None):
         html=html.replace('</head>',f'<meta {attr}="{name}" content="{esc(value,quote=True)}"></head>',1)
     organization={
       '@type':'Organization','@id':ORG_ID,'name':'KATIA.AI','url':BASE,'logo':BASE+'assets/katia-logo.png',
-      'description':choose(lang,'Agencia de automatización con IA para PYMEs en Houston y Katy. Soluciones administrativas, contables, financieras y fiscales, apps, agentes e integraciones.','AI automation agency for small businesses in Houston and Katy. Administrative, accounting, financial and tax workflows, apps, agents and integrations.'),
-      'email':'ventas@katia.solutions','areaServed':[{'@type':'City','name':'Houston'},{'@type':'City','name':'Katy'}],
+      'description':choose(lang,'Agencia de automatización con IA para PYMEs en Houston, Texas. Soluciones administrativas, contables, financieras y fiscales, apps, agentes e integraciones.','AI automation agency for small businesses in Houston, Texas. Administrative, accounting, financial and tax workflows, apps, agents and integrations.'),
+      'email':'ventas@katia.solutions','areaServed':[{'@type':'City','name':'Houston'}],
       'founder':{'@id':FOUNDER_ID},
       'sameAs':['https://www.instagram.com/katia.ai_/','https://www.facebook.com/profile.php?id=61575396974517','https://www.linkedin.com/company/katia-ai/'],
       'contactPoint':[
@@ -119,21 +119,28 @@ def project_cards(ids,lang):
         cards.append(f'<article class="detail-project{(" detail-project--scope" if not p["image"] else "")}">{art}<span class="detail-project-status">{STATUS[p["status"]][lang]}</span><h3><a href="/{path}">{esc(name)}</a></h3><p>{esc(p["summary"][lang])}</p><a class="text-link" href="/{path}">{choose(lang,"Conocer el proyecto","Explore project")}{ARROW}</a></article>')
     return '<div class="detail-projects">'+''.join(cards)+'</div>'
 
-# Use the same 3D artwork as the homepage. Keep the original photos for social previews.
 SERVICE_ART = {
-    'photos/finance': 'planner',
-    'photos/support': 'robot',
-    'editorial/devices': 'cursor',
-    'editorial/retail': 'target',
-    'photos/consulting': 'search',
-    'editorial/documents': 'reports',
+    'photos/finance': ('finance', 'Revisión de documentos financieros con una computadora', 'Financial documents under review beside a computer'),
+    'photos/support': ('rack', 'Pasillo de un centro de datos', 'A data center aisle'),
+    'editorial/devices': ('software', 'Pantallas de un equipo de desarrollo de software', 'Screens at a software development workstation'),
+    'editorial/retail': ('picking', 'Zona de preparación de pedidos en una bodega', 'Warehouse picking area'),
+    'photos/consulting': ('city', 'Fachadas de edificios de oficinas', 'Office buildings seen from below'),
+    'editorial/documents': ('data', 'Pantalla con gráficos de actividad', 'Activity graphs on a computer display'),
+    'editorial/automation': ('plant', 'Transportadores y maquinaria de una planta automatizada', 'Conveyors and machines in an automated factory'),
 }
 
 def service_visual(service, lang):
     art = SERVICE_ART.get(service['image'])
-    if not art:
-        return f'<figure class="detail-photo">{picture(service["image"],service["alt"][lang],True)}</figure>'
-    return f'<figure class="detail-photo service-object"><img src="/assets/hero/{art}.webp" width="520" height="520" alt="" fetchpriority="high"></figure>'
+    if art:
+        key, es, en = art
+        base = f'/assets/industrial/{key}'
+        sources = ', '.join(f'{base}-{w}.webp {w}w' for w in (1280, 1920, 3840))
+        photo = (f'<img src="{base}-1920.webp" srcset="{sources}" sizes="100vw" '
+                 f'width="3840" height="2160" alt="{esc(choose(lang, es, en))}" '
+                 'fetchpriority="high" decoding="async">')
+    else:
+        photo = picture(service['image'],service['alt'][lang],True)
+    return f'<figure class="detail-photo">{photo}</figure>'
 
 def faq_html(faq):
     return ''.join(f'<details class="detail-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
@@ -142,7 +149,7 @@ for lang in (0,1):
     home=('en.html' if lang else 'index.html');hub=choose(lang,'servicios.html','services.html');phub=choose(lang,'proyectos.html','projects.html')
     for s in SERVICES:
         path=s['paths'][lang];name=s['name'][lang];crumbs=[(choose(lang,'Inicio','Home'),home),(choose(lang,'Servicios','Services'),hub),(name,path)]
-        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston & Katy · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Solicita tu diagnóstico de 30 minutos","Request your 30-minute consultation")}{ARROW}</a></div>{service_visual(s,lang)}</div></section>'
+        main=breadcrumbs(crumbs,lang)+f'<section class="detail-hero"><div class="wrap detail-hero-grid"><div><p class="eyebrow">KATIA.AI · Houston, Texas · ES / EN</p><h1>{esc(name)}</h1><p class="detail-intro">{esc(s["intro"][lang])}</p><a class="btn" href="/{choose(lang,"contacto","contact")}.html?servicio={s["form"]}">{choose(lang,"Solicita tu diagnóstico de 30 minutos","Request your 30-minute consultation")}{ARROW}</a></div>{service_visual(s,lang)}</div></section>'
         outcomes=s['outcomesEn' if lang else 'outcomes'];steps=s['stepsEn' if lang else 'steps']
         tiles=''.join(f'<article class="detail-card"><span class="detail-number">{i:02d}</span><h3>{esc(title)}</h3><p>{esc(copy)}</p></article>' for i,(title,copy) in enumerate(outcomes,1))
         main+=f'<section class="detail-section soft"><div class="wrap"><h2>{choose(lang,"Una solución con propósito.","A solution with a purpose.")}</h2><p class="detail-lead">{esc(s["problem"][lang])}</p><div class="detail-grid">{tiles}</div></div></section>'
@@ -155,7 +162,7 @@ for lang in (0,1):
             main+=f'<section class="detail-section soft"><div class="wrap"><h2>{choose(lang,"Conoce nuestros agentes.","Meet our agents.")}</h2><div class="detail-agents"><a href="tel:+13462204052"><strong>Leo</strong><span>{choose(lang,"Hablar por teléfono","Talk by phone")} · +1 346 220 4052</span></a><a href="https://wa.me/13467776862"><strong>Andrés</strong><span>{choose(lang,"Conversar por WhatsApp","Chat on WhatsApp")} · +1 346 777 6862</span></a></div></div></section>'
         main+=f'<section class="detail-section"><div class="wrap"><h2>{choose(lang,"Antes de decidir.","Before you decide.")}</h2>{faq_html(s["faqEn" if lang else "faq"])}<p class="detail-note">{choose(lang,"La inversión se cotiza según funciones, integraciones y acompañamiento.","Pricing depends on features, integrations and ongoing support.")} <a href="/{choose(lang,"guia","guide")}.html#preguntas">{choose(lang,"Consultar inversión y preguntas generales","View pricing and general questions")}</a>.</p></div></section>'+cta(lang,s['form'])
         meta={'path':path,'pair':s['paths'],'title':s['title'][lang],'description':s['intro'][lang],'kind':'service','image':'assets/'+s['image']+'.webp','imageAlt':s['alt'][lang]}
-        entity={'@type':'Service','@id':url(path)+'#service','name':name,'description':s['intro'][lang],'serviceType':name,'url':url(path),'provider':{'@id':ORG_ID},'areaServed':[{'@type':'City','name':'Houston'},{'@type':'City','name':'Katy'}]}
+        entity={'@type':'Service','@id':url(path)+'#service','name':name,'description':s['intro'][lang],'serviceType':name,'url':url(path),'provider':{'@id':ORG_ID},'areaServed':[{'@type':'City','name':'Houston'}]}
         save(path,metadata(shell(main,lang),meta,lang,crumbs,entity))
 
     for p in PROJECTS:
@@ -190,7 +197,7 @@ for lang in (0,1):
 for meta in CORE:
     lang=int(meta['lang']=='en');path=meta['path'];html=(DIST/path).read_text();crumbs=None
     if path in ['index.html','en.html']:
-        intro=choose(lang,'Automatización empresarial con IA y criterio financiero. Desarrollamos apps, agentes e integraciones para PYMEs de Houston y Katy, en español e inglés.','Business automation with AI and financial expertise. We build custom apps, AI agents and integrations for Houston and Katy small businesses, in English and Spanish.')
+        intro=choose(lang,'Automatización empresarial con IA y criterio financiero. Desarrollamos apps, agentes e integraciones para PYMEs de Houston, Texas, en español e inglés.','Business automation with AI and financial expertise. We build custom apps, AI agents and integrations for small businesses in Houston, Texas, in English and Spanish.')
         html=re.sub(r'<p class="hero-description">.*?</p>',lambda _:'<p class="hero-description">'+intro+'</p>',html,count=1,flags=re.S)
     if path in ['nosotros.html','about.html']:
         html=html.replace('<div class="founder-signature">','<div class="founder-signature" id="ignacio-romero">')
@@ -229,11 +236,11 @@ for meta in sorted(PAGES,key=lambda m:m['canonical']):
     ET.SubElement(node,'{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text=meta['canonical']
 ET.ElementTree(tree).write(DIST/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 # Refresh the pre-existing production index without presenting it as a Google ranking mechanism.
-lines=['# KATIA.AI','', '> Agencia de automatización con IA para PYMEs en Houston y Katy. Atención en español e inglés.', '', '## Servicios / Services', '']
+lines=['# KATIA.AI','', '> Agencia de automatización con IA para PYMEs en Houston, Texas. Atención en español e inglés.', '', '## Servicios / Services', '']
 for s in SERVICES:
     for lang in [0,1]:lines.append(f'- [{s["name"][lang]}]({url(s["paths"][lang])})')
 lines+=['','## Caso verificable / Verifiable case','',f'- [Quamtex: operación comercial conectada]({BASE}proyectos/quamtex.html)',f'- [Quamtex: connected commercial operations]({BASE}projects/quamtex.html)','', 'Quamtex documenta cuatro soluciones desarrolladas por KATIA: Tomador de Pedidos, Buscador de Leads, Gestor de Cobranza y Agente de Voz para llamar y calificar prospectos. La ficha distingue funciones entregadas, estado operativo y límites de la evidencia; no atribuye ventas o ahorros sin medición aprobada por el cliente.','', 'Quamtex documents four solutions developed by KATIA: Order Intake, Lead Finder, Collections Manager and a Voice Agent for calling and qualifying prospects. The case distinguishes delivered functions, operating status and evidence limits; it does not claim sales or savings without client-approved measurement.','', '## Empresa y proyectos','',f'- [Nuestra firma]({BASE}nosotros.html)',f'- [Our firm]({BASE}about.html)',f'- [Proyectos y estados]({BASE}proyectos.html)',f'- [Projects and stages]({BASE}projects.html)',f'- [Costos de referencia y preguntas]({BASE}guia.html)',f'- [Reference costs and questions]({BASE}guide.html)',f'- [Contacto]({BASE}contacto.html)',f'- [Contact]({BASE}contact.html)','', 'Cada proyecto indica su estado. Las demos y portadas no constituyen una medición de resultados. Alcance, inversión y condiciones se confirman en la propuesta. KATIA no sustituye a los profesionales responsables de contabilidad, asesoría o presentación fiscal.','']
-lines.append('\n## Cuándo consultar a KATIA / When to contact KATIA\n\nPara PYMEs de Houston y Katy que necesitan automatizar tareas administrativas, organizar atención al cliente bilingüe, desarrollar una app o conectar sus sistemas. Empezamos por un proceso y validamos alcance, datos, permisos y compatibilidad.\n\nFor small businesses in Houston and Katy needing administrative automation, bilingual customer support, custom apps or connected systems. We start with one workflow and validate scope, data, permissions and compatibility.\n\n## Inicio y contacto / Home and contact\n\n- [Inicio en español](https://katia.solutions/)\n- [Home in English](https://katia.solutions/en.html)\n- [Reunión inicial / Initial meeting: 30 minutos, sin costo / complimentary](https://calendly.com/iromero0972/30min)\n- Leo, agente IA por teléfono / AI phone agent: +1 346 220 4052\n- [Andrés, agente IA por WhatsApp / AI WhatsApp agent](https://wa.me/13467776862)\n- Correo / Email: ventas@katia.solutions\n\nNo hay compromiso de contratación en la reunión inicial. No se garantizan ahorros, ventas, integraciones ni plazos sin evaluar el proyecto. / The initial meeting carries no obligation to hire. Savings, sales, integrations and timelines are not guaranteed before project assessment.\n')
+lines.append('\n## Cuándo consultar a KATIA / When to contact KATIA\n\nPara PYMEs de Houston, Texas que necesitan automatizar tareas administrativas, organizar atención al cliente bilingüe, desarrollar una app o conectar sus sistemas. Empezamos por un proceso y validamos alcance, datos, permisos y compatibilidad.\n\nFor small businesses in Houston, Texas needing administrative automation, bilingual customer support, custom apps or connected systems. We start with one workflow and validate scope, data, permissions and compatibility.\n\n## Inicio y contacto / Home and contact\n\n- [Inicio en español](https://katia.solutions/)\n- [Home in English](https://katia.solutions/en.html)\n- [Reunión inicial / Initial meeting: 30 minutos, sin costo / complimentary](https://calendly.com/iromero0972/30min)\n- Leo, agente IA por teléfono / AI phone agent: +1 346 220 4052\n- [Andrés, agente IA por WhatsApp / AI WhatsApp agent](https://wa.me/13467776862)\n- Correo / Email: ventas@katia.solutions\n\nNo hay compromiso de contratación en la reunión inicial. No se garantizan ahorros, ventas, integraciones ni plazos sin evaluar el proyecto. / The initial meeting carries no obligation to hire. Savings, sales, integrations and timelines are not guaranteed before project assessment.\n')
 (ROOT/'deployment/llms.production.txt').write_text('\n'.join(lines))
 runpy.run_path(str(ROOT/'scripts/render-contact.py'))
 print(f'Rendered SEO for {len(PAGES)} pages: 12 core, {len(SERVICES)*2} service, {len(PROJECTS)*2} project pages.')
