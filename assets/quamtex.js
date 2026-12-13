@@ -27,7 +27,7 @@
   b.onclick=()=>jump(j);$('.q-month-buttons').append(b);return b;
  });
  let overview=true,rows=api.sample,focus=1,view,refs,small=false,previous=-1;
- let p=1,target=p,raf=0,last=0,start=0,playing=false,visible=false,manual=false,lastScroll=null;
+ let p=1,target=p,raf=0,last=0,start=0,playing=false,visible=false,manual=false;
  const clamp=v=>Math.min(1,Math.max(0,v));
  function syncButton(){
   const name=playing?t('Pausar','Pause'):t('Reproducir recorrido','Play timeline');
@@ -88,11 +88,9 @@
   const rect=root.getBoundingClientRect(),span=rect.height-pin.offsetHeight;
   if(span<3)return;
   const scroll=clamp(((parseFloat(getComputedStyle(pin).top)||0)-rect.top)/span);
-  // Focus changes can move the page without advancing the pinned timeline.
-  if(manual&&lastScroll!==null&&Math.abs(scroll-lastScroll)<.002)return;
-  lastScroll=scroll;stop();manual=false;
-  // Show the latest complete view on arrival. Scrub from the first month once the tour starts.
   const landing=scroll<.035;
+  stop();manual=false;
+  // Show the latest complete view on arrival. Scrub from the first month once the tour starts.
   target=landing?1:clamp((scroll-.05)/.90);
   if(landing!==overview){
    overview=landing;p=target;
@@ -158,11 +156,25 @@
  const observer=new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting;
   root.classList.toggle('q-active',visible);
-  if(!visible){stop();return}
+  if(!visible){stop();manual=false;return}
   if(!manual)follow();else request();
  });
  observer.observe(pin);
- window.addEventListener('scroll',follow,{passive:true});
+ // Focusing a card or closing a dialog can scroll the browser automatically.
+ // Resume the tour only when the visitor navigates the page again.
+ function resume(){
+  if(manual&&!root.querySelector('dialog[open]'))manual=false;
+ }
+ window.addEventListener('wheel',resume,{passive:true});
+ window.addEventListener('touchmove',e=>{if(e.target!==range)resume()},{passive:true});
+ window.addEventListener('pointerdown',e=>{
+  if(e.clientX>=document.documentElement.clientWidth||e.button===1)resume();
+ },{passive:true});
+ window.addEventListener('keydown',e=>{
+  if(!e.defaultPrevented&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)
+    &&e.target!==range&&!(e.key===' '&&e.target.closest('button')))resume();
+ });
+ window.addEventListener('scroll',()=>{if(!manual)follow()},{passive:true});
  window.addEventListener('resize',()=>{if(!manual)follow()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else request()});
  reduce.addEventListener('change',()=>{if(reduce.matches)jump(5);else follow()});
