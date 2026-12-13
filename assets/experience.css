@@ -84,10 +84,10 @@
 .ops-tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--gold)}
 .ops-bars{display:flex;gap:clamp(4px,1.35vw,22px);height:190px;align-items:stretch;margin:18px 0 0;background:repeating-linear-gradient(to top,transparent 0 37px,#e7eaed 37px 38px) 0 0/100% calc(100% - 28px) no-repeat}
 .ops-bars button{position:relative;flex:1;min-width:0;padding:0;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600}
-.ops-bars button i{order:1;height:calc((100% - 46px)*var(--amount,1));width:min(100%,64px);border-radius:8px 8px 1px 1px;background:#39434d;transform-origin:bottom;animation:plot .52s cubic-bezier(.15,.65,.25,1) both;transition:background .15s}
+.ops-bars button i{order:1;height:calc((100% - 46px)*var(--amount,1));width:min(100%,64px);border-radius:8px 8px 1px 1px;background:#39434d;transform-origin:bottom;transition:background .15s}
 .ops-bars button[aria-pressed=true] i{background:var(--gold)}
 .ops-bars button span:last-child{order:2;font-weight:400;color:var(--muted);height:20px}
-@keyframes plot{from{transform:scaleY(.06)}}
+
 .ops-caption{font-size:.88rem;color:var(--muted);margin-top:14px}
 .ops-ai{background:var(--graphite);color:white;border-radius:18px;padding:clamp(22px,2.5vw,36px);display:flex;flex-direction:column;justify-content:center}
 .ops-ai h3{color:var(--gold);font-size:1rem;letter-spacing:0;display:flex;align-items:center;gap:10px}

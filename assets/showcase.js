@@ -4,59 +4,64 @@
  const $=s=>document.querySelector(s);
  const tr=(es,eng)=>en?eng:es;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- const hero=$('.industrial-hero'),studio=$('#arm-studio'),toggle=$('#axis-pause');
+ const studio=$('#arm-studio'),stage=$('.arm-stage'),toggle=$('#axis-pause');
  const cameras=Array.from(studio.querySelectorAll('.arm-views button'));
- let asset,arm,open=false,inView=false,paused=reduce.matches;
- function show(){
-  studio.hidden=!open;
-  hero.classList.toggle('show-arm',open);
-  hero.setAttribute('aria-labelledby',open?'axis-title':'industry-title');
-  hero.dispatchEvent(new Event('armview'));
-  arm?.active(open&&inView&&!document.hidden);
- }
- studio.querySelector('h2').id='axis-title';
+ const note=$('.arm-feedback');
+ let arm,inView=false,paused=reduce.matches,frame=0;
  function setPause(value){
   paused=value;arm?.pause(value);
   toggle.textContent=paused?tr('▶ Reproducir','▶ Play'):tr('Ⅱ Pausar','Ⅱ Pause');
  }
- const note=$('.arm-feedback');
- async function route(){
-  const requested=location.hash==='#brazo-3d';
-  if(!requested){
-   note.textContent='';
-   if(open){open=false;show();if(location.hash==='#industria')$('#arm-enter').focus({preventScroll:true})}
-   return;
-  }
+ function track(){
+  frame=0;
+  if(!arm||!inView||document.hidden||paused)return;
+  const r=stage.getBoundingClientRect();
+  const p=(innerHeight-r.top)/(innerHeight+r.height);
+  arm.travel(Math.max(0,Math.min(1,p)));
+ }
+ function requestTrack(){
+  if(arm&&inView&&!frame&&!paused)frame=requestAnimationFrame(track);
+ }
+ function sync(){
+  arm?.active(inView&&!document.hidden);
+  requestTrack();
+ }
+ async function prepare(){
   try{
    note.textContent=tr('Cargando modelo 3D…','Loading 3D model…');
-   asset??=import('/assets/arm/viewer.js').then(m=>m.createArm(studio.querySelector('canvas')));
-   arm=await asset;note.textContent='';
-   if(location.hash!=='#brazo-3d')return;
-   open=true;setPause(paused);show();
-   if(document.activeElement?.id==='arm-enter'||document.activeElement===document.body){
-    (cameras.find(el=>el.getAttribute('aria-pressed')==='true')||cameras[0]).focus({preventScroll:true});
-   }
+   const model=await import('/assets/arm/viewer.js');
+   arm=await model.createArm(stage.querySelector('canvas'));
+   note.textContent='';
+   setPause(paused);
+   toggle.hidden=false;$('.arm-views').hidden=false;
+   studio.classList.add('model-ready');
+   sync();
   }catch(err){
-   asset=null;open=false;show();
-   note.textContent=tr('No se pudo abrir el modelo 3D. Puedes ver el brazo en el video.','3D unavailable. Watch the arm in the video instead.');
+   studio.classList.add('model-unavailable');
+   note.textContent=tr('Vista 3D no disponible en este dispositivo.','3D unavailable on this device.');
+   stage.querySelector('canvas').hidden=true;
+   studio.querySelector('small').hidden=true;
+   $('.arm-copy>p:not(.eyebrow)').textContent=tr('Puedes ver el brazo en funcionamiento en el video anterior.','Watch the arm at work in the video above.');
    console.warn('3D',err);
   }
  }
+ // Compile the model just ahead of the scroll, render only while visible.
+ const warmup=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){warmup.disconnect();prepare()}
+ },{rootMargin:'850px 0px'});
+ warmup.observe(stage);
  const observer=new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting;arm?.active(open&&inView&&!document.hidden);
- });
- observer.observe(hero);
- document.addEventListener('visibilitychange',()=>arm?.active(open&&inView&&!document.hidden));
+  inView=entry.isIntersecting;sync();
+ },{rootMargin:'-72px 0px 0px'});
+ observer.observe(stage);
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('scroll',requestTrack,{passive:true});
+ window.addEventListener('resize',requestTrack);
  cameras.forEach((button,i)=>button.addEventListener('click',()=>{
   cameras.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));arm.camera(i);
  }));
  reduce.addEventListener('change',()=>setPause(reduce.matches));
  toggle.addEventListener('click',()=>setPause(!paused));
- window.addEventListener('hashchange',route);
- document.querySelectorAll('[href="#brazo-3d"]').forEach(a=>a.addEventListener('click',()=>{
-  if(location.hash==='#brazo-3d'&&!open)route();
- }));
- route();
 
  // Six illustrative monthly totals per workflow. No financial or client data leaves the page.
  const panels=[
@@ -70,7 +75,9 @@
  const tabs=Array.from(document.querySelectorAll('.suite-tabs button'));
  const stats=document.querySelectorAll('.suite-stat div');
  const graph=$('.trend svg'),[area,line]=graph.querySelectorAll('path');
+ let current=0;
  function select(i){
+  current=i;
   const [label,values,other,amount,message]=panels[i];
   const format=n=>(i===1?'$':'')+n.toLocaleString('en-US');
   tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
@@ -90,8 +97,12 @@
   Array.from(months).forEach((month,j)=>month.title=format(values[j]));
   $('.trend').setAttribute('role','img');
   $('.trend').setAttribute('aria-label',values.map((v,j)=>months[j].textContent+' '+format(v)).join(', '));
-  if(!reduce.matches&&line.animate)line.animate([{strokeDashoffset:'1',strokeDasharray:'1'},{strokeDashoffset:'0',strokeDasharray:'1'}],{duration:620,easing:'ease-out'});
+  replay();
  }
  tabs.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+ const replay=window.dashboardMotion({
+  root:$('.suite-screen'),chart:$('.trend'),header:$('.suite-screen header'),
+  advance:()=>select((current+1)%tabs.length)
+ });
  select(0);
 })();

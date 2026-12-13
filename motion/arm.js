@@ -178,7 +178,7 @@ export async function createArm(canvas){
  }
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let active=false,paused=reduced.matches,raf=0,last=0,time=2.45,az=-1.12,el=.32,dist=2.03;
- let wantedAz=az,wantedEl=el,wantedDist=dist,view=0,drag=null;
+ let wantedAz=az,wantedEl=el,wantedDist=dist,view=0,drag=null,automatic=true;
  const target=new T.Vector3(.236,0,.33);
  function resize(){
    const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -204,6 +204,7 @@ export async function createArm(canvas){
  const obs=new ResizeObserver(resize);obs.observe(canvas);
  canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||drag)return;
+  automatic=false;
   drag={x:e.clientX,y:e.clientY,az,el,id:e.pointerId};canvas.setPointerCapture(e.pointerId);
  });
  canvas.addEventListener('pointermove',e=>{
@@ -214,6 +215,7 @@ export async function createArm(canvas){
  canvas.addEventListener('lostpointercapture',()=>{drag=null;request()});
  canvas.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  automatic=false;
   e.preventDefault();
   wantedAz+=(e.key==='ArrowLeft'?.28:e.key==='ArrowRight'?-.28:0);
   wantedEl=T.MathUtils.clamp(wantedEl+(e.key==='ArrowUp'?.16:e.key==='ArrowDown'?-.16:0),.08,1.51);request();
@@ -221,6 +223,14 @@ export async function createArm(canvas){
  return {
   active(value){if(value===active)return;active=value;last=0;if(active)resize()},
   pause(value){paused=value;request()},
-  camera(n){view=n;[wantedAz,wantedEl,wantedDist]=[[-1.12,.32,2.03],[-.42,.22,.84],[-1.57,1.49,2.14]][n];request()}
+  travel(p){
+    if(!automatic||paused||reduced.matches)return;
+    // The camera follows a shallow arc. Time still drives the pick-and-place cycle.
+    wantedAz=-1.67+1.10*ease(p);
+    wantedEl=.30+.30*(2*p-1)**2;
+    wantedDist=2.03+.22*(2*p-1)**2;
+    request();
+  },
+  camera(n){automatic=false;view=n;[wantedAz,wantedEl,wantedDist]=[[-1.12,.32,2.03],[-.42,.22,.84],[-1.57,1.49,2.14]][n];request()}
  };
 }

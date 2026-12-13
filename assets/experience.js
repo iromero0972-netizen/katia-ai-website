@@ -21,8 +21,7 @@
   function playback(){
     // When two clips intersect, decode only the one covering more of the viewport.
     const cover=visible.get(hero)||0, stage=visible.get(pin)||0;
-    const studioOpen=hero.classList.contains('show-arm');
-    const active=stage>cover?currentFilm:studioOpen?null:$('.film-motion');
+    const active=stage>cover?currentFilm:$('.film-motion');
     const minimum=Math.min(135,innerHeight*.22);
     for(const f of [$('.film-motion'),...films]){
       const v=f.querySelector('video');
@@ -136,7 +135,6 @@
   window.addEventListener('resize',request);
   window.addEventListener('scroll',request,{passive:true});
   document.addEventListener('visibilitychange',playback);
-  hero.addEventListener("armview",playback);
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
       for(const item of entries){
@@ -145,7 +143,7 @@
       document.body.classList.toggle('in-demo',visible.size>0);
       playback();request();
     },{threshold:Array.from({length:21},(_,i)=>i/20)});
-    [hero,pin,$('.ops')].forEach(e=>observer.observe(e));
+    [hero,pin,$('.ops'),$('#arm-studio'),$('.suite')].forEach(e=>observer.observe(e));
   }else{
     const check=()=>{
       for(const el of [hero,pin]){
@@ -213,8 +211,13 @@
       bars.append(b);
     });
     highlight(peak);
+    replay();
   }
   shiftsUI.forEach((b,i)=>b.addEventListener('click',()=>{shift=i;update()}));
   tabs.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.tab;update()}));
+  const replay=window.dashboardMotion({
+    root:$('.ops'),chart:bars,header:$('.ops-strip'),
+    advance:()=>{shift=(shift+1)%shifts.length;update()}
+  });
   update();
 })();
